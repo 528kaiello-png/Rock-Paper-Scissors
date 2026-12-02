@@ -117,5 +117,7 @@ body {
 .site-footer {
   padding: 24px 0;
   font-size: 0.85rem;
-  color: #5b6478;
+  color: black
+  padding-bottom: 100px;
+  background-color: #1a6fa8;
 }
