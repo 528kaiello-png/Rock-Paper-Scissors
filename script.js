@@ -1,7 +1,19 @@
+
+//Set your name 
 let playerName = prompt ("What is your name?")
 
-if(playerName === "" || playerName = null){
+if(playerName === "" || playerName === null){
 playerName = "idiot who refuses to give a name";
 }
 document.getElementById('greeting').textContent = "Welcome, " + playerName + "!";
 document.getElementById('playerLabel').textContent = "Welcome, " + playerName + "!";
+
+//scoring variables
+let playerWins = 0
+let computerWins = 0
+
+
+//Function to play game
+function playRound(playerChoice) { //peramiter is inside perenthasis called playerChoice
+console.log("Player has picked: "+ playerChoice)
+}
