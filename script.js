@@ -16,4 +16,27 @@ let computerWins = 0
 //Function to play game
 function playRound(playerChoice) { //peramiter is inside perenthasis called playerChoice
 console.log("Player has picked: "+ playerChoice)
+
+
+
+
+//get players choice
+let randomNumber = Math.floor(Math.random() * 3)
+let computerChoice 
+if (randomNumber === 0){
+ computerChoice = 'rock';
+} else if (randomNumber === 1){
+     computerChoice = 'paper' 
+} else {
+computerChoice= 'scissors'
+
 }
+console.log("Computers choice: " + computerChoice)
+
+
+document.getElementById('playerImg').src = "images/" + playerChoice + ".svg"
+document.getElementById('computerImg').src = "images/" + computerChoice + ".svg"
+
+}
+
+
