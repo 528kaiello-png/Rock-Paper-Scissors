@@ -15,7 +15,13 @@ let computerWins = 0
 
 //Function to play game
 function playRound(playerChoice) { //peramiter is inside perenthasis called playerChoice
-console.log("Player has picked: "+ playerChoice)
+console.log("Player has picked: "+ playerChoice);
+
+const sound = new Audio ("sounds/" + playerChoice + ".mp3");
+sound.play();
+
+
+
 
 
 
