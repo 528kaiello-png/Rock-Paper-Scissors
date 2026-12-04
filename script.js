@@ -24,18 +24,18 @@ console.log("Player has picked: "+ playerChoice)
 let randomNumber = Math.floor(Math.random() * 3)
 let computerChoice 
 if (randomNumber === 0){
- computerChoice = 'rock';
+ computerChoice = 'Blaster';
 } else if (randomNumber === 1){
-     computerChoice = 'paper' 
+     computerChoice = 'Force' 
 } else {
-computerChoice= 'scissors'
+computerChoice= 'Lightsaber'
 
 }
 console.log("Computers choice: " + computerChoice)
 
 
-document.getElementById('playerImg').src = "images/" + playerChoice + ".svg"
-document.getElementById('computerImg').src = "images/" + computerChoice + ".svg"
+document.getElementById('playerImg').src = "images/" + playerChoice + ".png"
+document.getElementById('computerImg').src = "images/" + computerChoice + ".png"
 
 }
 
