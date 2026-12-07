@@ -10,9 +10,17 @@
 </head>
 <body class="playscreen">
 
+<audio id="theme-music" src="sounds/Starwars_theme.mp3" loop></audio>
 <a href="index.html" class="playbutton">
 <h1>Start game</h1>
 </a>
 
 </body>
+<script>
+  const music = document.getElementById("theme-music");
+
+document.addEventListener("click", function() {
+      music.play();
+    }, { once: true });
+</script>
 </html>
