@@ -14,13 +14,16 @@
 <a href="index.html" class="playbutton">
 <h1>Start game</h1>
 </a>
-
 </body>
 <script>
-  const music = document.getElementById("theme-music");
+ const music = document.getElementById("theme-music");
 
-document.addEventListener("click", function() {
+    // Starts the music if the browser blocked autoplay
+    function startMusic() {
       music.play();
-    }, { once: true });
+    }
+
+    document.addEventListener("click", startMusic, { once: true });
+    document.addEventListener("keydown", startMusic, { once: true });
 </script>
 </html>
