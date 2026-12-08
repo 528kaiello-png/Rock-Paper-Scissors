@@ -3,122 +3,149 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blaster Force Lightsaber</title>
+  <title>Rock Paper Scissors (Start screen)</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pathway+Gothic+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+ 
+  <style>
+    .playscreen {
+      background-color: #000;
+      background-image: url("images/space.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      margin: 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Pathway Gothic One', sans-serif;
+    }
+
+    .star-wars {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      perspective: 350px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 5%, black 35%);
+      mask-image: linear-gradient(to bottom, transparent 5%, black 35%);
+      pointer-events: none;
+    }
+
+    .crawl {
+      position: relative;
+      width: 80%;
+      max-width: 800px;
+      color: #feda4a;
+      font-size: 2.5rem;
+      font-weight: bold;
+      letter-spacing: 3px;
+      line-height: 1.5;
+      text-align: justify;
+      transform-origin: 50% 100%;
+      animation: crawl 40s linear infinite;
+    }
+
+    .crawl .title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .crawl .title h1 {
+      text-transform: uppercase;
+      margin: 0;
+      font-size: 3.5rem;
+    }
+
+    @keyframes crawl {
+      0% {
+        top: 100vh;
+        transform: rotateX(22deg) translateZ(0);
+      }
+      100% {
+        top: -2200px;
+        transform: rotateX(25deg) translateZ(-1200px);
+      }
+    }
+
+    /* Bottom-left sci-fi green Start button */
+    .playbutton {
+      position: fixed;
+      bottom: 35px;
+      left: 35px;
+      z-index: 10;
+      padding: 14px 34px;
+      color: #39ff14;
+      background: rgba(10, 25, 15, 0.85);
+      border: 2px solid #39ff14;
+      border-radius: 6px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      box-shadow: 0 0 12px rgba(57, 255, 20, 0.35), inset 0 0 8px rgba(57, 255, 20, 0.2);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .playbutton h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .playbutton::before {
+      content: "▶";
+      font-size: 1.1rem;
+    }
+
+    .playbutton:hover {
+      background: #39ff14;
+      color: #051408;
+      box-shadow: 0 0 25px #39ff14, 0 0 50px rgba(57, 255, 20, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .playbutton:active {
+      transform: translateY(1px);
+    }
+  </style>
 </head>
-<body>
+<body class="playscreen">
 
-  <nav class="navbar site-nav">
-    <div class="container">
-      <span class="navbar-brand">Blaster Force Lightsaber</span>
-      <span class="nav-tag">Best of 2 in 3 rounds</span>
+  <audio id="theme-music" src="sounds/Starwars_theme.mp3" loop></audio>
+
+  <a href="game.html" class="playbutton">
+    <h1>Start game</h1>
+  </a>
+
+  <section class="star-wars">
+    <div class="crawl">
+      <div class="title">
+        <p>Episode IV.V</p>
+        <h1>A New Duel</h1>
+      </div>
+      <p>It is a period of cosmic stalemate. Across the outer rim, warriors settle their disputes not with armies, but with split-second instinct.</p>
+      <p>Three ancient disciplines lock in eternal balance. The agile BLASTER overwhelms the mystical FORCE. The FORCE strips away the deadly LIGHTSABER. Yet the LIGHTSABER effortlessly deflects the BLASTER right back at its sender.</p>
+      <p>Armed with only your wits and your reflexes, you step into the arena. Choose your weapon and claim victory across the galaxy....</p>
     </div>
-  </nav>
+  </section>
 
-  <header class="hero text-center">
-    <div class="container">
-      <h1 id="greeting">Welcome, Player!</h1>
-      <p class="lead">First to win 2 rounds takes the series.</p>
-      <small>Rock=Blaster Paper=The force Scissors=the lightsaber</small>
-    </div>
-  </header>
+  <script>
+    const music = document.getElementById("theme-music");
 
-  <main class="container my-4">
+    function startMusic() {
+      music.play();
+    }
 
-    <section class="row justify-content-center text-center mb-4">
-      
-
-     <section class="row justify-content-center text-center mb-4">
-      <div class="col-6 col-md-3">
-        <div class="score-box">
-          <p class="score-label">Matches Won</p>
-          <p class="score-number" id="playerSeriesWins">0</p>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="score-box">
-          <p class="score-label">You</p>
-          <p class="score-number" id="playerScore">0</p>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="score-box">
-          <p class="score-label">Computer</p>
-          <p class="score-number" id="computerScore">0</p>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="score-box">
-          <p class="score-label">Matches Won</p>
-          <p class="score-number" id="computerSeriesWins">0</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="row align-items-center text-center g-3">
-      <div class="col-12 col-md-5">
-        <div class="choice-card">
-          <h2 class="h5" id="playerLabel">Player</h2>
-          <img id="playerImg" src="images/mystery.svg" alt="Player choice">
-        </div>
-      </div>
-      <div class="col-12 col-md-2">
-        <p class="vs">VS</p>
-      </div>
-      <div class="col-12 col-md-5">
-        <div class="choice-card">
-          <h2 class="h5">Computer</h2>
-          <img id="computerImg" src="images/mystery.svg" alt="Computer choice">
-        </div>
-      </div>
-    </section>
-
-    <p class="round-result text-center my-4" id="roundResult">Pick Blaster the force or lightsaber to start young Jedi!</p>
-
-    <section class="row justify-content-center g-2 text-center" id="choiceButtons">
-      <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="rockBtn" onclick ="playRound('Blaster')">Blaster</button>
-      </div>
-      <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="paperBtn" onclick ="playRound('Force')">The force</button>
-      </div>
-      <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="scissorsBtn" onclick= "playRound('Lightsaber')">Lightsaber</button>
-      </div>
-    </section>
-
-    <section class="win-banner text-center d-none" id="winBanner">
-      <h2 id="winMessage">Series over!</h2>
-      <button class="btn btn-reset" id="resetBtn">Play Again</button>
-    </section>
-
-  </main>
-
-
-
-<!-- CSS pop up -->
-<div class="popup-overlay" id="popupOverlay">
-    <div class="popup-box" id="popupBox">
-      <h2 id="popupTitle">Round Result</h2>
-      <p id="popupText">Message goes here</p>
-      <button class="btn btn-reset" id="popupCloseBtn">Continue</button>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
-</body>
-
-  <footer class="site-footer text-center">
-  <p>Created By Kevin Aiello 2026</p>
-   <ul>
-    <li>Blaster beats lightsaber </li>
-    <li>Lightsaber beats the force</li>
-    <li>the force beats blaster</li>
-   </ul>
-  </footer>
-
-
-  <script src="script.js"></script>
+    document.addEventListener("click", startMusic, { once: true });
+    document.addEventListener("keydown", startMusic, { once: true });
+  </script>
 </body>
 </html>
