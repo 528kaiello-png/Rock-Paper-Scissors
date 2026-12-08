@@ -15,18 +15,7 @@ body {
   margin: 0;
 }
 
-.playscreen {
-  background-image: url("images/space.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 0;
-}
+
 
 .playbutton {
   display: flex;
