@@ -27,6 +27,15 @@
   <main class="container my-4">
 
     <section class="row justify-content-center text-center mb-4">
+      
+
+     <section class="row justify-content-center text-center mb-4">
+      <div class="col-6 col-md-3">
+        <div class="score-box">
+          <p class="score-label">Matches Won</p>
+          <p class="score-number" id="playerSeriesWins">0</p>
+        </div>
+      </div>
       <div class="col-6 col-md-3">
         <div class="score-box">
           <p class="score-label">You</p>
@@ -37,6 +46,12 @@
         <div class="score-box">
           <p class="score-label">Computer</p>
           <p class="score-number" id="computerScore">0</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="score-box">
+          <p class="score-label">Matches Won</p>
+          <p class="score-number" id="computerSeriesWins">0</p>
         </div>
       </div>
     </section>
@@ -59,7 +74,7 @@
       </div>
     </section>
 
-    <p class="round-result text-center my-4" id="roundResult">Pick rock, paper or scissors to start.</p>
+    <p class="round-result text-center my-4" id="roundResult">Pick Blaster the force or lightsaber to start young jedi! .</p>
 
     <section class="row justify-content-center g-2 text-center" id="choiceButtons">
       <div class="col-12 col-sm-4 col-md-3">
@@ -80,6 +95,20 @@
 
   </main>
 
+
+
+<!-- CSS pop up -->
+<div class="popup-overlay" id="popupOverlay">
+    <div class="popup-box" id="popupBox">
+      <h2 id="popupTitle">Round Result</h2>
+      <p id="popupText">Message goes here</p>
+      <button class="btn btn-reset" id="popupCloseBtn">Continue</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
   <footer class="site-footer text-center">
   <p>Created By Kevin Aiello 2026</p>
    <ul>
@@ -88,6 +117,7 @@
     <li>the force beats blaster</li>
    </ul>
   </footer>
+
 
   <script src="script.js"></script>
 </body>
