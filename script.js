@@ -1,6 +1,8 @@
+// Game pacing settings
+const WINS_PER_MATCH = 2;     // First to 2 wins the match (Best of 3)
+const MATCHES_PER_SERIES = 3; // First to 3 matches wins the series (Best of 5)
+
 // Set your name
-const WINS_PER_MATCH = 2; 
-const MATCHES_PER_SERIES = 3;
 let playerName = prompt("What is your name?");
 
 if (playerName === "" || playerName === null) {
@@ -101,30 +103,35 @@ function playRound(playerChoice) {
     document.getElementById("playerScore").textContent = playerWins;
     document.getElementById("computerScore").textContent = computerWins;
 
-    // Override the round pop-up if Game Over or Sudden Death is reached
+    // Override the round pop-up when a Match or Series milestone is reached
     if (playerWins === WINS_PER_MATCH) {
         playerSeriesWins++;
         document.getElementById("playerSeriesWins").textContent = playerSeriesWins;
-        roundResultEl.textContent = "GAME OVER! " + playerName + " wins the match!";
 
         if (playerSeriesWins === MATCHES_PER_SERIES) {
+            roundResultEl.textContent = "SERIES CHAMPION! " + playerName + " wins the war!";
             showPopup("SERIES CHAMPION!", playerName + " won the Best of 5 series!", "popup-win", "New Series");
+        } else if (playerSeriesWins === MATCHES_PER_SERIES - 1 && computerSeriesWins === MATCHES_PER_SERIES - 1) {
+            roundResultEl.textContent = "SUDDEN DEATH MATCH! Series tied 2 - 2!";
+            showPopup("SUDDEN DEATH MATCH!", "The series is tied 2 - 2! Whoever wins this final match wins the entire series!", "popup-sudden-death", "Bring It On");
         } else {
+            roundResultEl.textContent = "MATCH OVER! " + playerName + " wins the match!";
             showPopup("MATCH WON!", playerName + " wins the Best of 3! Series: " + playerSeriesWins + " - " + computerSeriesWins, "popup-win", "Next Match");
         }
     } else if (computerWins === WINS_PER_MATCH) {
         computerSeriesWins++;
         document.getElementById("computerSeriesWins").textContent = computerSeriesWins;
-        roundResultEl.textContent = "GAME OVER! Computer wins the match!";
 
         if (computerSeriesWins === MATCHES_PER_SERIES) {
+            roundResultEl.textContent = "SERIES OVER! Computer wins the war!";
             showPopup("SERIES OVER!", "Computer won the Best of 5 series!", "popup-lose", "New Series");
+        } else if (playerSeriesWins === MATCHES_PER_SERIES - 1 && computerSeriesWins === MATCHES_PER_SERIES - 1) {
+            roundResultEl.textContent = "SUDDEN DEATH MATCH! Series tied 2 - 2!";
+            showPopup("SUDDEN DEATH MATCH!", "The series is tied 2 - 2! Whoever wins this final match wins the entire series!", "popup-sudden-death", "Bring It On");
         } else {
+            roundResultEl.textContent = "MATCH OVER! Computer wins the match!";
             showPopup("MATCH LOST!", "Computer wins the Best of 3! Series: " + playerSeriesWins + " - " + computerSeriesWins, "popup-lose", "Next Match");
         }
-    } else if (playerWins === WINS_PER_MATCH - 1 && computerWins === WINS_PER_MATCH - 1) {
-        roundResultEl.textContent = "SUDDEN DEATH! Next point wins the entire game!";
-        showPopup("SUDDEN DEATH!", "It's tied 1 - 1. Whoever wins the next round wins the game!", "popup-sudden-death", "Bring It On");
     }
 }
 
@@ -137,8 +144,15 @@ function resetGame() {
     document.getElementById("computerScore").textContent = "0";
     document.getElementById("playerImg").src = "images/mystery.svg";
     document.getElementById("computerImg").src = "images/mystery.svg";
-    roundResultEl.textContent = "Choose your weapon!";
+
+    // Keep Sudden Death warning on screen during the deciding match
+    if (playerSeriesWins === MATCHES_PER_SERIES - 1 && computerSeriesWins === MATCHES_PER_SERIES - 1) {
+        roundResultEl.textContent = "SUDDEN DEATH MATCH! Choose your weapon!";
+    } else {
+        roundResultEl.textContent = "Choose your weapon!";
+    }
 }
+
 
 
 
