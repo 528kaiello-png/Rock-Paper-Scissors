@@ -192,6 +192,48 @@ body {
   border-top-color: var(--accent-color);
 }
 
+.video-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000000;
+  z-index: 2000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.video-overlay.show {
+  display: flex;
+}
+
+.video-overlay video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Use 'contain' if you don't want any edges cropped */
+}
+
+.video-end-controls {
+  position: absolute;
+  bottom: 12%;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.75);
+  padding: 24px 36px;
+  border-radius: 16px;
+  border: 3px solid var(--accent-color);
+  color: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.video-end-controls.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .site-footer {
   padding: 24px 0 100px;
   font-size: 0.85rem;

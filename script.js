@@ -26,6 +26,11 @@ const popupBox = document.getElementById("popupBox");
 const popupTitle = document.getElementById("popupTitle");
 const popupText = document.getElementById("popupText");
 const popupCloseBtn = document.getElementById("popupCloseBtn");
+const videoOverlay = document.getElementById("videoOverlay");
+const endVideo = document.getElementById("endVideo");
+const videoEndControls = document.getElementById("videoEndControls");
+const videoEndTitle = document.getElementById("videoEndTitle");
+const videoPlayAgainBtn = document.getElementById("videoPlayAgainBtn");
 
 // Helper function to open the CSS pop-up
 function showPopup(title, message, type, buttonText = "Continue") {
@@ -33,7 +38,6 @@ function showPopup(title, message, type, buttonText = "Continue") {
     popupText.textContent = message;
     popupCloseBtn.textContent = buttonText;
 
-    // Reset border color class and apply new one
     popupBox.className = "popup-box";
     if (type) {
         popupBox.classList.add(type);
@@ -41,8 +45,36 @@ function showPopup(title, message, type, buttonText = "Continue") {
 
     popupOverlay.classList.add("show");
 }
+function playEndSeriesVideo(didPlayerWin) {
+videoEndControls.classList.remove("show");
 
-// Close button hides pop-up (and resets the match or series)
+if (didPlayerWin) {
+endVideo.src = "Videos/YOU WIN!!.mp4";
+videoEndTitle.textContent = "SERIES CHAMPION! " + playerName + " wins the war!";
+} else {
+endVideo.src ="Videos/YOU LOST!!.mp4";
+videoEndTitle.textContent = "SERIES OVER! Computer wins the war!";
+}
+videoOverlay.classList.add("show");
+endVideo.play()
+}
+
+endVideo.addEventListener("ended" , function () {
+videoEndControls.classList.add("show");
+});
+videoPlayAgainBtn.addEventListener("click", function () {
+    endVideo.pause();
+    endVideo.currentTime = 0;
+    videoOverlay.classList.remove("show");
+    videoEndControls.classList.remove("show");
+
+    playerSeriesWins = 0;
+    computerSeriesWins = 0;
+    document.getElementById("playerSeriesWins").textContent = "0";
+    document.getElementById("computerSeriesWins").textContent = "0";
+    resetGame();
+});
+
 popupCloseBtn.addEventListener("click", function () {
     popupOverlay.classList.remove("show");
     if (playerSeriesWins === MATCHES_PER_SERIES || computerSeriesWins === MATCHES_PER_SERIES) {
@@ -110,7 +142,7 @@ function playRound(playerChoice) {
 
         if (playerSeriesWins === MATCHES_PER_SERIES) {
             roundResultEl.textContent = "SERIES CHAMPION! " + playerName + " wins the war!";
-            showPopup("SERIES CHAMPION!", playerName + " won the Best of 5 series!", "popup-win", "New Series");
+            playEndSeriesVideo(true);
         } else if (playerSeriesWins === MATCHES_PER_SERIES - 1 && computerSeriesWins === MATCHES_PER_SERIES - 1) {
             roundResultEl.textContent = "SUDDEN DEATH MATCH! Series tied 2 - 2!";
             showPopup("SUDDEN DEATH MATCH!", "The series is tied 2 - 2! Whoever wins this final match wins the entire series!", "popup-sudden-death", "Bring It On");
@@ -122,9 +154,9 @@ function playRound(playerChoice) {
         computerSeriesWins++;
         document.getElementById("computerSeriesWins").textContent = computerSeriesWins;
 
-        if (computerSeriesWins === MATCHES_PER_SERIES) {
+       if (computerSeriesWins === MATCHES_PER_SERIES) {
             roundResultEl.textContent = "SERIES OVER! Computer wins the war!";
-            showPopup("SERIES OVER!", "Computer won the Best of 5 series!", "popup-lose", "New Series");
+            playEndSeriesVideo(false);
         } else if (playerSeriesWins === MATCHES_PER_SERIES - 1 && computerSeriesWins === MATCHES_PER_SERIES - 1) {
             roundResultEl.textContent = "SUDDEN DEATH MATCH! Series tied 2 - 2!";
             showPopup("SUDDEN DEATH MATCH!", "The series is tied 2 - 2! Whoever wins this final match wins the entire series!", "popup-sudden-death", "Bring It On");
