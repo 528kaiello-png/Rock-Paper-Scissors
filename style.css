@@ -1,35 +1,34 @@
 :root {
-  --main-color: #0b0d13;       /* Deep space black */
-  --accent-color: #ffe81f;     /* Classic Star Wars Crawl Yellow */
-  --jedi-blue: #2e67f8;        /* Lightsaber Blue */
-  --sith-red: #ff2a2a;         /* Darth Vader Red */
+  --main-color: #0b0d13;            /* Deep space black */
+  --accent-color: #ffe81f;          /* Classic Star Wars Crawl Yellow */
+  --jedi-blue: #2e67f8;             /* Lightsaber Blue */
+  --sith-red: #ff2a2a;              /* Darth Vader Red */
   --card-bg: rgba(15, 20, 30, 0.85); /* Translucent dark console */
-  --text-color: #e0e6ed;       /* Crisp light gray text */
+  --text-color: #e0e6ed;            /* Crisp light gray text */
   --win-color: #28a745;
   --lose-color: #ff2a2a;
 }
 
 body {
-   background-image: url("images/Deathstarwindow.jpg");
-   background-repeat: no-repeat;
-   background-size: cover;
-   background-position: center;
-   background-attachment: fixed;
-   min-height: 100vh;
+  background-image: url("images/Deathstarwindow.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
   color: var(--text-color);
-  font-family: 'Exo 2', sans-serif;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Exo 2', Arial, Helvetica, sans-serif;
   margin: 0;
-  
 }
-/*fonts*/
+
+/* Fonts */
 h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   font-family: 'Orbitron', sans-serif;
   text-transform: uppercase;
   letter-spacing: 1.5px;
 }
-/* Fonts */
 
+/* Play Button (Menu Page) */
 .playbutton {
   display: flex;
   align-items: center;
@@ -54,6 +53,7 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   font-family: sans-serif;
 }
 
+/* Navbar */
 .site-nav {
   background-color: var(--main-color);
 }
@@ -65,26 +65,27 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
 
 .nav-tag {
   background-color: var(--accent-color);
-  color: var(--text-color);
+  color: var(--main-color); /* High contrast dark text on yellow badge */
   border-radius: 20px;
   padding: 4px 12px;
   font-size: 0.85rem;
   font-weight: bold;
 }
 
+/* Hero Header */
 .hero {
   background-color: var(--card-bg);
   padding: 40px 0 28px;
   border-bottom: 4px solid var(--accent-color);
 }
 
+/* Scoreboard */
 .score-box {
   background-color: var(--card-bg);
   border-radius: 12px;
-   border: 2px solid var(--jedi-blue);
+  border: 2px solid var(--jedi-blue);
   box-shadow: 0 0 15px rgba(46, 103, 248, 0.3);
   padding: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .score-label {
@@ -101,6 +102,7 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   color: white;
 }
 
+/* Arena Choice Cards */
 .choice-card {
   background-color: var(--card-bg);
   border-radius: 16px;
@@ -111,6 +113,20 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
 .choice-card img {
   width: 100%;
   max-width: 180px;
+}
+
+#playerLabel {
+  color: #58a6ff;
+}
+
+.choice-card:has(#playerLabel) {
+  border: 2px solid var(--jedi-blue);
+  box-shadow: 0 0 15px rgba(46, 103, 248, 0.3);
+}
+
+.choice-card:not(:has(#playerLabel)) {
+  border: 2px solid var(--sith-red);
+  box-shadow: 0 0 15px rgba(255, 42, 42, 0.3);
 }
 
 .vs {
@@ -126,17 +142,23 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   min-height: 2rem;
 }
 
+/* Buttons */
 .btn-choice {
-  background-color: var(--main-color);
+  background-color: #161b22;
+  border: 2px solid var(--jedi-blue);
   color: #ffffff;
   font-weight: bold;
   padding: 12px;
   border-radius: 10px;
+  transition: all 0.2s ease;
+  touch-action: manipulation; /* Prevents accidental double-tap zoom on mobile */
 }
 
 .btn-choice:hover {
-  background-color: var(--text-color);
+  background-color: var(--jedi-blue);
   color: #ffffff;
+  box-shadow: 0 0 12px var(--jedi-blue), 0 0 25px var(--jedi-blue);
+  transform: translateY(-2px);
 }
 
 .win-banner {
@@ -149,13 +171,20 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
 
 .btn-reset {
   background-color: var(--accent-color);
-  color: var(--text-color);
+  color: var(--main-color); /* High contrast dark text on yellow button */
   font-weight: bold;
   padding: 10px 28px;
   border-radius: 10px;
   margin-top: 12px;
+  touch-action: manipulation;
 }
 
+.btn-reset:hover {
+  background-color: #e6d017;
+  color: var(--main-color);
+}
+
+/* CSS Pop-Up Modal */
 .popup-overlay {
   position: fixed;
   top: 0;
@@ -207,12 +236,14 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   border-top-color: var(--accent-color);
 }
 
+/* Full-Screen Video Overlay */
 .video-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100vh;  /* Fallback for older browsers */
+  height: 100dvh; /* Dynamic viewport height for mobile browser bars */
   background-color: #000000;
   z-index: 2000;
   display: none;
@@ -227,14 +258,16 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
 .video-overlay video {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Use 'contain' if you don't want any edges cropped */
+  object-fit: contain; /* Keeps full video frame visible on vertical phones */
 }
 
 .video-end-controls {
   position: absolute;
-  bottom: 12%;
+  bottom: 8%;
+  width: 90%;
+  max-width: 450px;
   text-align: center;
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(0, 0, 0, 0.85);
   padding: 24px 36px;
   border-radius: 16px;
   border: 3px solid var(--accent-color);
@@ -249,41 +282,7 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   pointer-events: auto;
 }
 
-
-.btn-choice {
-  background-color: #161b22;
-  border: 2px solid var(--jedi-blue);
-  color: #ffffff;
-  transition: all 0.2s ease;
-}
-
-.btn-choice:hover {
-  background-color: var(--jedi-blue);
-  box-shadow: 0 0 12px var(--jedi-blue), 0 0 25px var(--jedi-blue);
-  transform: translateY(-2px);
-}
-
-
-
-#playerLabel { color: #58a6ff; }
-.choice-card:has(#playerLabel) {
-  border: 2px solid var(--jedi-blue);
-  box-shadow: 0 0 15px rgba(46, 103, 248, 0.3);
-}
-
-.choice-card:not(:has(#playerLabel)) {
-  border: 2px solid var(--sith-red);
-  box-shadow: 0 0 15px rgba(255, 42, 42, 0.3);
-}
-
-
-
-
-
-
-
-
-/* footer */
+/* Footer */
 .site-footer {
   padding: 40px 20px 100px;
   font-size: 0.85rem;
@@ -291,11 +290,7 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-align: center;
-  
-  /* Iconic Star Wars Crawl Yellow */
-  color: #FFE81F; 
-  
-  /* Deep space black with a pure CSS starfield */
+  color: #FFE81F;
   background-color: #050505;
   background-image: 
     radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
@@ -303,13 +298,10 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
     radial-gradient(rgba(255,255,255,.4), rgba(255,255,255,.1) 2px, transparent 3px);
   background-size: 550px 550px, 350px 350px, 250px 250px;
   background-position: 0 0, 40px 60px, 130px 270px;
-  
-  /* Glowing Lightsaber Top Divider */
   border-top: 3px solid #2E67F8;
   box-shadow: 0 -4px 15px rgba(46, 103, 248, 0.6), inset 0 4px 10px rgba(46, 103, 248, 0.3);
 }
 
-/* Creator Credit Styling */
 .site-footer p {
   margin: 0 0 24px 0;
   font-weight: 700;
@@ -317,7 +309,6 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   text-shadow: 0 0 10px rgba(255, 232, 31, 0.4);
 }
 
-/* Horizontal Combat Rules Layout */
 .site-footer ul {
   list-style: none;
   padding: 0;
@@ -328,7 +319,6 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   gap: 16px;
 }
 
-/* Hologram Data-Card Badges */
 .site-footer li {
   background: rgba(255, 232, 31, 0.05);
   border: 1px solid rgba(255, 232, 31, 0.35);
@@ -340,24 +330,103 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   cursor: default;
 }
 
-/* Interactive Weapon-Themed Hover Glows */
 .site-footer li:nth-child(1):hover {
-  border-color: #FF2A2A; /* Blaster Bolt Red */
+  border-color: #FF2A2A;
   color: #FFFFFF;
   box-shadow: 0 0 12px rgba(255, 42, 42, 0.6);
   transform: translateY(-2px);
 }
 
 .site-footer li:nth-child(2):hover {
-  border-color: #2E67F8; /* Jedi Lightsaber Blue */
+  border-color: #2E67F8;
   color: #FFFFFF;
   box-shadow: 0 0 12px rgba(46, 103, 248, 0.6);
   transform: translateY(-2px);
 }
 
 .site-footer li:nth-child(3):hover {
-  border-color: #B84DFF; /* Mystical Force Purple */
+  border-color: #B84DFF;
   color: #FFFFFF;
   box-shadow: 0 0 12px rgba(184, 77, 255, 0.6);
   transform: translateY(-2px);
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS (Screens < 768px)
+   ========================================= */
+@media (max-width: 767px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .site-nav .container {
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .hero {
+    padding: 20px 10px 16px;
+  }
+
+  .hero h1 {
+    font-size: 1.4rem;
+  }
+
+  .hero .lead {
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+
+  .score-box {
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+
+  .score-label {
+    font-size: 0.7rem;
+  }
+
+  .score-number {
+    font-size: 1.75rem;
+  }
+
+  .choice-card {
+    padding: 12px;
+  }
+
+  .choice-card img {
+    max-width: 100px;
+  }
+
+  .vs {
+    font-size: 1.4rem;
+    margin: 4px 0;
+  }
+
+  .round-result {
+    font-size: 1.05rem;
+    margin: 12px 0 !important;
+  }
+
+  .popup-box {
+    padding: 24px 18px;
+  }
+
+  .video-end-controls {
+    padding: 18px 20px;
+  }
+
+  .video-end-controls h2 {
+    font-size: 1.3rem;
+  }
+
+  .video-end-controls .d-flex {
+    flex-direction: column;
+    gap: 10px !important;
+  }
+
+  .video-end-controls .btn-reset {
+    margin-top: 0;
+  }
 }
