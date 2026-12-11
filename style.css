@@ -263,7 +263,16 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
 
 
 
+#playerLabel { color: #58a6ff; }
+.choice-card:has(#playerLabel) {
+  border: 2px solid var(--jedi-blue);
+  box-shadow: 0 0 15px rgba(46, 103, 248, 0.3);
+}
 
+.choice-card:not(:has(#playerLabel)) {
+  border: 2px solid var(--sith-red);
+  box-shadow: 0 0 15px rgba(255, 42, 42, 0.3);
+}
 
 
 
