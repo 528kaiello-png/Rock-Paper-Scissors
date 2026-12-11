@@ -19,6 +19,20 @@ let playerSeriesWins = 0;
 let computerSeriesWins = 0;
 let roundHistory = [];
 
+//image file mappings
+const playerImages = {
+Blaster: "images/Hansoloblaster.png",
+    Force: "images/Force.png",
+    Lightsaber: "images/Lightsaber.png"
+};
+
+const computerImages = {
+    Blaster: "images/stormtrooperBlaster.png",
+    Force: "images/Vaderforcechoke.png",
+    Lightsaber: "images/vaderslightsaber.png"
+};
+
+
 // Grab HTML elements
 const roundResultEl = document.getElementById("roundResult");
 const popupOverlay = document.getElementById("popupOverlay");
@@ -110,8 +124,8 @@ function playRound(playerChoice) {
         computerChoice = "Lightsaber";
     }
 
-    document.getElementById("playerImg").src = "images/" + playerChoice + ".png";
-    document.getElementById("computerImg").src = "images/" + computerChoice + ".png";
+    document.getElementById("playerImg").src = playerImages[playerChoice];
+    document.getElementById("computerImg").src = computerImages[computerChoice];
 
     if (playerChoice === computerChoice) {
         roundResultEl.textContent = "It's a tie! No points awarded.";
