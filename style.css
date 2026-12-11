@@ -283,8 +283,79 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
 
 
 .site-footer {
-  padding: 24px 0 100px;
+  padding: 40px 20px 100px;
   font-size: 0.85rem;
-  color: #000000;
-  background-color: var(--main-color);
+  font-family: 'Orbitron', 'Segoe UI', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  
+  /* Iconic Star Wars Crawl Yellow */
+  color: #FFE81F; 
+  
+  /* Deep space black with a pure CSS starfield */
+  background-color: #050505;
+  background-image: 
+    radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+    radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+    radial-gradient(rgba(255,255,255,.4), rgba(255,255,255,.1) 2px, transparent 3px);
+  background-size: 550px 550px, 350px 350px, 250px 250px;
+  background-position: 0 0, 40px 60px, 130px 270px;
+  
+  /* Glowing Lightsaber Top Divider */
+  border-top: 3px solid #2E67F8;
+  box-shadow: 0 -4px 15px rgba(46, 103, 248, 0.6), inset 0 4px 10px rgba(46, 103, 248, 0.3);
+}
+
+/* Creator Credit Styling */
+.site-footer p {
+  margin: 0 0 24px 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-shadow: 0 0 10px rgba(255, 232, 31, 0.4);
+}
+
+/* Horizontal Combat Rules Layout */
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Hologram Data-Card Badges */
+.site-footer li {
+  background: rgba(255, 232, 31, 0.05);
+  border: 1px solid rgba(255, 232, 31, 0.35);
+  border-radius: 6px;
+  padding: 10px 18px;
+  color: #E0E6ED;
+  font-size: 0.8rem;
+  transition: all 0.25s ease;
+  cursor: default;
+}
+
+/* Interactive Weapon-Themed Hover Glows */
+.site-footer li:nth-child(1):hover {
+  border-color: #FF2A2A; /* Blaster Bolt Red */
+  color: #FFFFFF;
+  box-shadow: 0 0 12px rgba(255, 42, 42, 0.6);
+  transform: translateY(-2px);
+}
+
+.site-footer li:nth-child(2):hover {
+  border-color: #2E67F8; /* Jedi Lightsaber Blue */
+  color: #FFFFFF;
+  box-shadow: 0 0 12px rgba(46, 103, 248, 0.6);
+  transform: translateY(-2px);
+}
+
+.site-footer li:nth-child(3):hover {
+  border-color: #B84DFF; /* Mystical Force Purple */
+  color: #FFFFFF;
+  box-shadow: 0 0 12px rgba(184, 77, 255, 0.6);
+  transform: translateY(-2px);
 }
