@@ -6,7 +6,7 @@ const MATCHES_PER_SERIES = 3; // First to 3 matches wins the series (Best of 5)
 let playerName = prompt("What is your name?");
 
 if (playerName === "" || playerName === null) {
-    playerName = "idiot who refuses to give a name";
+    playerName = "Unknown Jedi";
 }
 
 document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
@@ -167,6 +167,7 @@ function playRound(playerChoice) {
     }
 }
 
+//Reset Game function 
 function resetGame() {
     playerWins = 0;
     computerWins = 0;
@@ -177,7 +178,7 @@ function resetGame() {
     document.getElementById("playerImg").src = "images/mystery.svg";
     document.getElementById("computerImg").src = "images/mystery.svg";
 
-    // Keep Sudden Death warning on screen during the deciding match
+
     if (playerSeriesWins === MATCHES_PER_SERIES - 1 && computerSeriesWins === MATCHES_PER_SERIES - 1) {
         roundResultEl.textContent = "SUDDEN DEATH MATCH! Choose your weapon!";
     } else {
