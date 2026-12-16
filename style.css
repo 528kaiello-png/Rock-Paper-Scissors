@@ -76,7 +76,7 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
 .hero {
   background-color: var(--card-bg);
   padding: 40px 0 28px;
-  border-bottom: 4px solid var(--accent-color);
+  border-bottom: 4px solid var(--jedi-blue);
 }
 
 /* Scoreboard */
@@ -351,9 +351,7 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   transform: translateY(-2px);
 }
 
-/* =========================================
-   MOBILE RESPONSIVENESS (Screens < 768px)
-   ========================================= */
+
 @media (max-width: 767px) {
   body {
     background-attachment: scroll;

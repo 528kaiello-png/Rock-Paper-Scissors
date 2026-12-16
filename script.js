@@ -19,7 +19,7 @@ let playerSeriesWins = 0;
 let computerSeriesWins = 0;
 let roundHistory = [];
 
-//image file mappings
+//image file mappings this tells the game what images go to what
 const playerImages = {
 Blaster: "images/Hansoloblaster.png",
     Force: "images/Force.png",
@@ -62,9 +62,10 @@ function showPopup(title, message, type, buttonText = "Continue") {
 function playEndSeriesVideo(didPlayerWin) {
 videoEndControls.classList.remove("show");
 
+
 if (didPlayerWin) {
 endVideo.src = "Videos/YOU WIN!!.mp4";
-videoEndTitle.textContent = "SERIES CHAMPION! " + playerName + " wins the war!";
+videoEndTitle.textContent = "SERIES CHAMPION! " + playerName + " wins the war!"; 
 } else {
 endVideo.src ="Videos/YOU LOST!!.mp4";
 videoEndTitle.textContent = "SERIES OVER! Computer wins the war!";
