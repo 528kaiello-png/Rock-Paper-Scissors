@@ -89,6 +89,13 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   box-shadow: 0 0 15px rgba(46, 103, 248, 0.3);
   padding: 12px;
 }
+.computerscore-box {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  border: 2px solid var(--sith-red);
+  box-shadow: 0 0 15px rgba(255, 42, 42, 0.3);
+  padding: 12px;
+}
 
 .score-label {
   margin: 0;
@@ -378,7 +385,8 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
     margin-bottom: 4px;
   }
 
-  .score-box {
+  .score-box,
+  .computerscore-box{
     padding: 8px;
     margin-bottom: 8px;
   }
