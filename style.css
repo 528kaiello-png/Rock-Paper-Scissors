@@ -72,11 +72,13 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   font-weight: bold;
 }
 
+
 /* Hero Header */
 .hero {
   background-color: var(--card-bg);
   padding: 40px 0 28px;
   border-bottom: 4px solid var(--jedi-blue);
+  box-shadow: 0 4px 15px rgba(46, 103, 248, 0.6), inset 0 -4px 10px rgba(46, 103, 248, 0.3);
 }
 
 /* Scoreboard */
