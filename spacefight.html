@@ -28,6 +28,39 @@
       font-family: 'Pathway Gothic One', sans-serif;
       color: #fff;
     }
+     .playbutton {
+      position: fixed;
+      bottom: clamp(16px, 3.5vh, 35px);
+      left: clamp(16px, 3.5vw, 35px);
+      z-index: 10;
+      padding: clamp(10px, 1.5vh, 14px) clamp(20px, 3vw, 34px);
+      color: #ff3131;
+      background: rgba(255, 49, 49, 0.35);
+      border: 2px solid #ff3131;
+      border-radius: 6px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      box-shadow: 0 0 12px rgba(255, 49, 49, 0.35), inset 0 0 8px rgba(255, 49, 49, 0.35);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(1.1rem, 2.2vw, 1.75rem);
+      font-weight: bold;
+    }
+
+    .playbutton::before {
+      content: "◀";
+      font-size: 0.75em;
+    }
+
+    .playbutton:hover {
+      background: #ff3131;
+      color: #1a0505;
+      box-shadow: 0 0 25px #ff3131, 0 0 50px rgba(255, 49, 49, 0.35);
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 <body class="playscreen">
