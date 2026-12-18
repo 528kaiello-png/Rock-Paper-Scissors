@@ -142,6 +142,64 @@
       box-shadow: 0 0 25px #39ff14, 0 0 50px rgba(57, 255, 20, 0.6);
       transform: translateY(-2px);
     }
+.fightbutton {
+  position: fixed;
+  bottom: clamp(16px, 3.5vh, 35px);
+  right: clamp(16px, 3.5vw, 35px);
+  z-index: 10;
+  padding: clamp(10px, 1.5vh, 14px) clamp(20px, 3vw, 34px);
+  color: #ff3131;
+  background: rgba(25, 10, 10, 0.88);
+  border: 2px solid #ff3131;
+  border-radius: 6px;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 0 12px rgba(255, 49, 49, 0.35), inset 0 0 8px rgba(255, 49, 49, 0.2);
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(1.1rem, 2.2vw, 1.75rem);
+  font-weight: bold;
+}
+
+.fightbutton::before {
+  content: "⚔";
+  font-size: 0.85em;
+}
+
+.fightbutton:hover {
+  background: #ff3131;
+  color: #1a0505;
+  box-shadow: 0 0 25px #ff3131, 0 0 50px rgba(255, 49, 49, 0.6);
+  transform: translateY(-2px);
+}
+
+.fightbutton:active {
+  transform: translateY(1px);
+}
+
+/* Mobile adjustment so the two buttons don't overlap */
+@media (max-width: 576px) {
+  .fightbutton {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 80px; /* stacks neatly above the Start game button */
+    white-space: nowrap;
+  }
+
+  .fightbutton:hover {
+    transform: translateX(-50%) translateY(-2px);
+  }
+
+  .fightbutton:active {
+    transform: translateX(-50%) translateY(1px);
+  }
+}
+
+
 
     .playbutton:active {
       transform: translateY(1px);
@@ -170,6 +228,7 @@
   <audio id="theme-music" src="sounds/Starwars_theme.mp3" loop></audio>
 
   <a href="game.html" class="playbutton">Start game</a>
+   <a href="spacefight.html" class="fightbutton">Watch a fight go on</a>
 
   <section class="star-wars">
     <div class="crawl">
