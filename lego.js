@@ -21,15 +21,15 @@ let roundHistory = [];
 
 //image file mappings this tells the game what images go to what
 const playerImages = {
-Blaster: "images/Hansoloblaster.png",
-    Force: "images/Force.png",
-    Lightsaber: "images/Lightsaber.png"
+Blaster: "images/legohansoloblaster.png",
+    Force: "images/Legoyodaforce.png",
+    Lightsaber: "images/Legobluesaber.png"
 };
 
 const computerImages = {
-    Blaster: "images/stormtrooperBlaster.png",
-    Force: "images/Vaderforcechoke.png",
-    Lightsaber: "images/vaderslightsaber.png"
+    Blaster: "images/Legostormtrooperblaster.png",
+    Force: "images/LegoDarthvaderforcechoke.png",
+    Lightsaber: "images/Legolightsaberred.png"
 };
 
 
