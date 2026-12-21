@@ -1,12 +1,11 @@
 :root {
-  --main-color: #0b0d13;            /* Deep space black */
-  --accent-color: #ffe81f;          /* Classic Star Wars Crawl Yellow */
-  --jedi-blue: #2e67f8;             /* Lightsaber Blue */
-  --sith-red: #ff2a2a;              /* Darth Vader Red */
-  --card-bg: rgba(15, 20, 30, 0.85); /* Translucent dark console */
-  --text-color: #e0e6ed;            /* Crisp light gray text */
-  --win-color: #28a745;
-  --lose-color: #ff2a2a;
+  --main-color: #111317;      /* Lego Black */
+  --accent-color: #ffd500;    /* Classic Lego Minifig Yellow */
+  --jedi-blue: #0055bf;       /* Official Lego Blue */
+  --sith-red: #c91a09;        /* Official Lego Red */
+  --win-color: #237841;       /* Official Lego Green */
+  --card-bg: rgba(25, 30, 40, 0.92);
+  --text-color: #f2f3f5;      /* Crisp Lego White */
 }
 
 body {
@@ -91,6 +90,7 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   width: 100%;
   height: 44px;
   margin: 8px 0;
+  overflow: hidden;
 }
 
 .patrol-group {
@@ -108,6 +108,7 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   height: 40px;
   width: auto;
   object-fit: contain;
+  animation: brickWaddle 0.45s steps(2) infinite;
 }
 
 @keyframes patrolLeftToRight {
@@ -119,13 +120,17 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .patrol-group {
-    animation: none;
-    position: static;
-    justify-content: center;
+@keyframes brickWaddle {
+  0% {
+    transform: rotate(-6deg) translateY(0);
+  }
+  50% {
+    transform: rotate(6deg) translateY(-3px);
   }
 }
+
+ 
+
 
 /* Scoreboard */
 .score-box {
@@ -500,11 +505,35 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
     margin-bottom: 4px;
   }
 
-  .score-box,
-  .computerscore-box{
-    padding: 8px;
-    margin-bottom: 8px;
-  }
+ .score-box,
+.computerscore-box {
+  position: relative;
+  margin-top: 14px; /* Room for the studs */
+  border-radius: 6px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.25), 0 6px 0 rgba(0, 0, 0, 0.5);
+}
+
+.score-box::before,
+.computerscore-box::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 16px;
+  right: 16px;
+  height: 10px;
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0px,
+    currentColor 26px,
+    transparent 26px,
+    transparent 40px
+  );
+  border-radius: 4px 4px 0 0;
+  opacity: 0.9;
+}
+
+.score-box::before { color: var(--jedi-blue); }
+.computerscore-box::before { color: var(--sith-red); }
 
   .score-label {
     font-size: 0.7rem;
