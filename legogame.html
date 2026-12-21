@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blaster Force Lightsaber</title>
+  <link rel="icon" type="image/png" href="images/R2D2.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar site-nav">
+    <div class="container">
+      <span class="navbar-brand">Blaster Force Lightsaber</span>
+      <span class="nav-tag">Best of 2 in 3 rounds</span>
+      <h1>This is the lego version test</h1>
+    </div>
+  </nav>
+
+<header class="hero text-center">
+  <div class="container">
+    <h1 id="greeting">Welcome, Player!</h1>
+    <p class="lead">First to win 2 rounds takes the series.</p>
+    <div class="hero-patrol" aria-hidden="true">
+      <div class="patrol-group">
+        <img src="images/Stormtroopers.png" alt="" class="patrol-sprite">
+        <img src="images/R2D2 Running.png" alt="" class="patrol-sprite">
+      </div>
+    </div>
+  </div>
+</header>
+
+  <main class="container my-4">
+
+    <section class="row justify-content-center text-center mb-4">
+      
+
+    <section class="row justify-content-center text-center mb-4">
+      <div class="col-6 col-md-3">
+        <div class="score-box">
+          <p class="score-label">Matches Won</p>
+          <p class="score-number" id="playerSeriesWins">0</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="score-box">
+          <p class="score-label">You</p>
+          <p class="score-number" id="playerScore">0</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="computerscore-box">
+          <p class="score-label">Darth Vader</p>
+          <p class="score-number" id="computerScore">0</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="computerscore-box">
+          <p class="score-label">Matches Won</p>
+          <p class="score-number" id="computerSeriesWins">0</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="row align-items-center text-center g-3">
+      <div class="col-12 col-md-5">
+        <div class="choice-card">
+          <h2 class="h5" id="playerLabel">Player</h2>
+          <img id="playerImg" src="images/mystery.svg" alt="Player choice">
+        </div>
+      </div>
+      <div class="col-12 col-md-2">
+        <p class="vs">VS</p>
+      </div>
+      <div class="col-12 col-md-5">
+        <div class="choice-card">
+          <h2 class="h5">Darth Vader</h2>
+          <img id="computerImg" src="images/mystery.svg" alt="Computer choice">
+        </div>
+      </div>
+    </section>
+
+    <p class="round-result text-center my-4" id="roundResult">Pick Blaster the force or lightsaber to start young Jedi!</p>
+
+    <section class="row justify-content-center g-2 text-center" id="choiceButtons">
+      <div class="col-12 col-sm-4 col-md-3">
+        <button class="btn btn-choice w-100" id="rockBtn" onclick ="playRound('Blaster')">Blaster</button>
+      </div>
+      <div class="col-12 col-sm-4 col-md-3">
+        <button class="btn btn-choice w-100" id="paperBtn" onclick ="playRound('Force')">The force</button>
+      </div>
+      <div class="col-12 col-sm-4 col-md-3">
+        <button class="btn btn-choice w-100" id="scissorsBtn" onclick= "playRound('Lightsaber')">Lightsaber</button>
+      </div>
+    </section>
+
+    <section class="win-banner text-center d-none" id="winBanner">
+      <h2 id="winMessage">Series over!</h2>
+      <button class="btn btn-reset" id="resetBtn">Play Again</button>
+    </section>
+
+  </main>
+
+
+
+<!-- CSS pop up -->
+<div class="popup-overlay" id="popupOverlay">
+    <div class="popup-box" id="popupBox">
+      <h2 id="popupTitle">Round Result</h2>
+      <p id="popupText">Message goes here</p>
+      <button class="btn btn-reset" id="popupCloseBtn">Continue</button>
+    </div>
+  </div>
+
+
+<!-- Video play -->
+ <!-- Full-Screen End-of-Series Video Overlay -->
+<div class="video-overlay" id="videoOverlay">
+  <video id="endVideo" playsinline></video>
+  <div class="video-end-controls" id="videoEndControls">
+    <h2 id="videoEndTitle">Series Over!</h2>
+    <div class="d-flex gap-3 justify-content-center">
+      <button class="btn btn-reset" id="videoPlayAgainBtn">Play Again</button>
+      <a href="index.html" class="btn btn-choice" id="videoMenuBtn">Back to Menu</a>
+    </div>
+  </div>
+</div>
+
+
+  <script src="script.js"></script>
+</body>
+
+<!-- footer -->
+<footer class="site-footer text-center">
+  <p>Created By Kevin Aiello 2026</p>
+  <h1>Rules</h1>
+  <hr>
+  <div class="rules-container">
+    <details class="rule-dropdown">
+      <summary>Blaster beats  Force</summary>
+      <p>Rapid laser fire overwhelms a Force user's concentration before they can react.</p>
+    </details>
+
+    <details class="rule-dropdown">
+      <summary>Lightsaber beats Blaster</summary>
+      <p>A skilled duelist effortlessly deflects incoming blaster bolts right back at the shooter.</p>
+    </details>
+
+    <details class="rule-dropdown">
+      <summary>Force beats the Lightsaber</summary>
+      <p>A powerful Force push disarms the opponent and sends their lightsaber flying.</p>
+    </details>
+  </div>
+</footer>
+<!-- Footer -->
+
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -5,12 +5,17 @@ const MATCHES_PER_SERIES = 3; // First to 3 matches wins the series (Best of 5)
 // Set your name
 let playerName = prompt("What is your name?");
 
-if (playerName === "" || playerName === null) {
-    playerName = "Unknown Jedi";
-}
+// Check for the secret "Lego" code (ignores capitalization and extra spaces)
+if (playerName && playerName.trim().toLowerCase() === "lego") {
+    window.location.href = "legogame.html"; // Replace with your actual Lego page filename
+} else {
+    if (playerName === "" || playerName === null) {
+        playerName = "Unknown Jedi";
+    }
 
-document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
-document.getElementById("playerLabel").textContent = playerName;
+    document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
+    document.getElementById("playerLabel").textContent = playerName;
+}
 
 // Scoring variables
 let playerWins = 0;
