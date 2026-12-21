@@ -27,7 +27,7 @@ Blaster: "images/legohansoloblaster.png",
 };
 
 const computerImages = {
-    Blaster: "images/Legostormtrooperblaster.png",
+    Blaster: "images/legostormtrooperblaster.png",
     Force: "images/LegoDarthvaderforcechoke.png",
     Lightsaber: "images/Legolightsaberred.png"
 };
@@ -64,10 +64,10 @@ videoEndControls.classList.remove("show");
 
 
 if (didPlayerWin) {
-endVideo.src = "Videos/YOU WIN!!.mp4";
+endVideo.src = "Videos/YOUWIN!!LEGO.mp4";
 videoEndTitle.textContent = "SERIES CHAMPION! " + playerName + " wins the war!"; 
 } else {
-endVideo.src ="Videos/YOU LOST!!.mp4";
+endVideo.src ="Videos/YOULOST!!LEGO.mp4";
 videoEndTitle.textContent = "SERIES OVER! Computer wins the war!";
 }
 videoOverlay.classList.add("show");
