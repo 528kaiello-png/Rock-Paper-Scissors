@@ -78,8 +78,11 @@ function clearAnimations() {
 function triggerBattleAnimation(playerChoice, computerChoice, winner) {
     clearAnimations();
 
-    // 1. Lightsaber flash
-    if (playerChoice === "Lightsaber") {
+    // 1. Lightsaber flash (Blue, Red, or BOTH on a tie)
+    if (playerChoice === "Lightsaber" && computerChoice === "Lightsaber") {
+        screenFlashEl.classList.add("flash-both");
+        playSound("sounds/Lightsaber.mp3");
+    } else if (playerChoice === "Lightsaber") {
         screenFlashEl.classList.add("flash-blue");
         playSound("sounds/Lightsaber.mp3");
     } else if (computerChoice === "Lightsaber" && winner === "computer") {
@@ -87,12 +90,21 @@ function triggerBattleAnimation(playerChoice, computerChoice, winner) {
         playSound("sounds/Lightsaber.mp3");
     }
 
-    // 2. Blaster fires laser
-    if (playerChoice === "Blaster") {
+    // 2. Blaster fires laser (or BOTH clash and cancel out on a tie)
+    if (playerChoice === "Blaster" && computerChoice === "Blaster") {
+        laserBeamEl.classList.add("laser-clash");
+        playSound("sounds/Blaster.mp3");
+        setTimeout(() => playSound("sounds/Blaster.mp3"), 60);
+    } else if (playerChoice === "Blaster") {
         laserBeamEl.classList.add("laser-player");
         playSound("sounds/Blaster.mp3");
         if (winner === "player") {
-            setTimeout(() => computerImgEl.classList.add("hit-shake"), 200);
+            setTimeout(() => {
+                computerImgEl.classList.add("hit-shake");
+                if (computerChoice === "Force") {
+                    playSound("sounds/vadernooo.mp3"); 
+                }
+            }, 200);
         }
     } else if (computerChoice === "Blaster") {
         laserBeamEl.classList.add("laser-vader");

@@ -338,7 +338,6 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
 }
 
 /* Footer */
-/* Footer */
 .site-footer {
   padding: 40px 20px 100px;
   font-size: 0.85rem;
@@ -473,80 +472,79 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   }
 }
 
-  .site-nav .container {
-    justify-content: center;
-    gap: 8px;
-    text-align: center;
-  }
+.site-nav .container {
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
 
-  .hero {
-    padding: 20px 10px 16px;
-  }
+.hero {
+  padding: 20px 10px 16px;
+}
 
-  .hero h1 {
-    font-size: 1.4rem;
-  }
+.hero h1 {
+  font-size: 1.4rem;
+}
 
-  .hero .lead {
-    font-size: 0.95rem;
-    margin-bottom: 4px;
-  }
+.hero .lead {
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
 
-  .score-box,
-  .computerscore-box{
-    padding: 8px;
-    margin-bottom: 8px;
-  }
+.score-box,
+.computerscore-box {
+  padding: 8px;
+  margin-bottom: 8px;
+}
 
-  .score-label {
-    font-size: 0.7rem;
-  }
+.score-label {
+  font-size: 0.7rem;
+}
 
-  .score-number {
-    font-size: 1.75rem;
-  }
+.score-number {
+  font-size: 1.75rem;
+}
 
-  .choice-card {
-    padding: 12px;
-  }
+.choice-card {
+  padding: 12px;
+}
 
-  .choice-card img {
-    max-width: 100px;
-  }
+.choice-card img {
+  max-width: 100px;
+}
 
-  .vs {
-    font-size: 1.4rem;
-    margin: 4px 0;
-  }
+.vs {
+  font-size: 1.4rem;
+  margin: 4px 0;
+}
 
-  .round-result {
-    font-size: 1.05rem;
-    margin: 12px 0 !important;
-  }
+.round-result {
+  font-size: 1.05rem;
+  margin: 12px 0 !important;
+}
 
-  .popup-box {
-    padding: 24px 18px;
-  }
+.popup-box {
+  padding: 24px 18px;
+}
 
-  .video-end-controls {
-    padding: 18px 20px;
-  }
+.video-end-controls {
+  padding: 18px 20px;
+}
 
-  .video-end-controls h2 {
-    font-size: 1.3rem;
-  }
+.video-end-controls h2 {
+  font-size: 1.3rem;
+}
 
-  .video-end-controls .d-flex {
-    flex-direction: column;
-    gap: 10px !important;
-  }
+.video-end-controls .d-flex {
+  flex-direction: column;
+  gap: 10px !important;
+}
 
-  .video-end-controls .btn-reset {
-    margin-top: 0;
-  }
- 
+.video-end-controls .btn-reset {
+  margin-top: 0;
+}
 
-
+/* Screen Flash */
 .screen-flash {
   position: fixed;
   inset: 0;
@@ -562,6 +560,14 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
 
 .flash-red {
   background: radial-gradient(circle, rgba(255, 42, 42, 0.75) 0%, rgba(255, 42, 42, 0) 70%);
+  animation: flashPulse 0.45s ease-out;
+}
+
+/* Tied Lightsabers: Blue (left) and Red (right) flash together */
+.flash-both {
+  background:
+    radial-gradient(circle at 25% 50%, rgba(46, 103, 248, 0.75) 0%, rgba(46, 103, 248, 0) 55%),
+    radial-gradient(circle at 75% 50%, rgba(255, 42, 42, 0.75) 0%, rgba(255, 42, 42, 0) 55%);
   animation: flashPulse 0.45s ease-out;
 }
 
@@ -597,6 +603,50 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   background: #ff2a2a;
   box-shadow: 0 0 12px #ff2a2a, 0 0 24px #ff0000;
   animation: fireLeft 0.45s ease-in forwards;
+}
+
+/* Tied Blasters: Both bolts fire toward the center and cancel out */
+.laser-clash {
+  opacity: 1;
+  background: transparent;
+}
+
+.laser-clash::before,
+.laser-clash::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 35%;
+  height: 8px;
+  border-radius: 99px;
+}
+
+/* Blue bolt from left -> center */
+.laser-clash::before {
+  left: 0;
+  background: #38bdf8;
+  box-shadow: 0 0 12px #38bdf8, 0 0 24px #2e67f8;
+  animation: clashFromLeft 0.35s ease-in forwards;
+}
+
+/* Red bolt from right -> center */
+.laser-clash::after {
+  right: 0;
+  background: #ff2a2a;
+  box-shadow: 0 0 12px #ff2a2a, 0 0 24px #ff0000;
+  animation: clashFromRight 0.35s ease-in forwards;
+}
+
+@keyframes clashFromLeft {
+  0%   { opacity: 1; transform: translateX(-20%) scaleX(0.4); }
+  75%  { opacity: 1; transform: translateX(65%) scaleX(0.8); }
+  100% { opacity: 0; transform: translateX(85%) scaleX(0.1); }
+}
+
+@keyframes clashFromRight {
+  0%   { opacity: 1; transform: translateX(20%) scaleX(0.4); }
+  75%  { opacity: 1; transform: translateX(-65%) scaleX(0.8); }
+  100% { opacity: 0; transform: translateX(-85%) scaleX(0.1); }
 }
 
 @keyframes fireRight {
