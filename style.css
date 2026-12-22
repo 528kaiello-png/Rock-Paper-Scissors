@@ -544,4 +544,107 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   .video-end-controls .btn-reset {
     margin-top: 0;
   }
+ 
+
+
+.screen-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1500;
+}
+
+.flash-blue {
+  background: radial-gradient(circle, rgba(46, 103, 248, 0.75) 0%, rgba(46, 103, 248, 0) 70%);
+  animation: flashPulse 0.45s ease-out;
+}
+
+.flash-red {
+  background: radial-gradient(circle, rgba(255, 42, 42, 0.75) 0%, rgba(255, 42, 42, 0) 70%);
+  animation: flashPulse 0.45s ease-out;
+}
+
+@keyframes flashPulse {
+  0%   { opacity: 0; }
+  25%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Blaster Laser Beam */
+.laser-beam {
+  position: absolute;
+  top: 50%;
+  left: 20%;
+  width: 60%;
+  height: 8px;
+  border-radius: 99px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 20;
+  transform: translateY(-50%);
+}
+
+/* Player fires left -> right (Blue/Green bolt) */
+.laser-player {
+  background: #38bdf8;
+  box-shadow: 0 0 12px #38bdf8, 0 0 24px #2e67f8;
+  animation: fireRight 0.45s ease-in forwards;
+}
+
+/* Darth Vader fires right -> left (Red bolt) */
+.laser-vader {
+  background: #ff2a2a;
+  box-shadow: 0 0 12px #ff2a2a, 0 0 24px #ff0000;
+  animation: fireLeft 0.45s ease-in forwards;
+}
+
+@keyframes fireRight {
+  0%   { opacity: 1; transform: translate(-20%, -50%) scaleX(0.2); }
+  50%  { opacity: 1; transform: translate(20%, -50%) scaleX(0.6); }
+  100% { opacity: 0; transform: translate(75%, -50%) scaleX(0.2); }
+}
+
+@keyframes fireLeft {
+  0%   { opacity: 1; transform: translate(20%, -50%) scaleX(0.2); }
+  50%  { opacity: 1; transform: translate(-20%, -50%) scaleX(0.6); }
+  100% { opacity: 0; transform: translate(-75%, -50%) scaleX(0.2); }
+}
+
+/* Force Push: Knocks the opponent's lightsaber spinning away */
+.knocked-out-right {
+  animation: knockRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.knocked-out-left {
+  animation: knockLeft 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes knockRight {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(260px, -120px) rotate(720deg); opacity: 0; }
+}
+
+@keyframes knockLeft {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(-260px, -120px) rotate(-720deg); opacity: 0; }
+}
+
+/* Hit Shake when blasted */
+.hit-shake {
+  animation: shakeHit 0.4s ease-in-out;
+}
+
+@keyframes shakeHit {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-10px); }
+  40%      { transform: translateX(10px); }
+  60%      { transform: translateX(-8px); }
+  80%      { transform: translateX(8px); }
+}
+
+/* Button click recoil */
+.btn-choice:active {
+  transform: scale(0.95);
+}
 

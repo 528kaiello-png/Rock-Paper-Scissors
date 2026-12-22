@@ -63,23 +63,29 @@
       </div>
     </section>
 
-    <section class="row align-items-center text-center g-3">
-      <div class="col-12 col-md-5">
-        <div class="choice-card">
-          <h2 class="h5" id="playerLabel">Player</h2>
-          <img id="playerImg" src="images/mystery.svg" alt="Player choice">
-        </div>
-      </div>
-      <div class="col-12 col-md-2">
-        <p class="vs">VS</p>
-      </div>
-      <div class="col-12 col-md-5">
-        <div class="choice-card">
-          <h2 class="h5">Darth Vader</h2>
-          <img id="computerImg" src="images/mystery.svg" alt="Computer choice">
-        </div>
-      </div>
-    </section>
+   <section class="row align-items-center text-center g-3 position-relative" id="arenaRow">
+  <!-- Laser Beam & Flash FX Elements -->
+  <div id="laserBeam" class="laser-beam"></div>
+  <div id="screenFlash" class="screen-flash"></div>
+
+  <div class="col-12 col-md-5">
+    <div class="choice-card" id="playerCard">
+      <h2 class="h5" id="playerLabel">Player</h2>
+      <img id="playerImg" src="images/mystery.svg" alt="Player choice">
+    </div>
+  </div>
+
+  <div class="col-12 col-md-2">
+    <p class="vs">VS</p>
+  </div>
+
+  <div class="col-12 col-md-5">
+    <div class="choice-card" id="computerCard">
+      <h2 class="h5">Darth Vader</h2>
+      <img id="computerImg" src="images/mystery.svg" alt="Computer choice">
+    </div>
+  </div>
+</section>
 
     <p class="round-result text-center my-4" id="roundResult">Pick Blaster the force or lightsaber to start young Jedi!</p>
 
