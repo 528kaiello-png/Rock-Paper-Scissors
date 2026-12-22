@@ -21,8 +21,8 @@ const millenniumFalconImg = new Image();
 millenniumFalconImg.src = "images/Milleniumfalconleftfacing.png";
 
 const XWING_ANGLE_OFFSET = 0;
-const TIE_ANGLE_OFFSET = Math.PI; // Flips left-facing sprite to match canvas angle
-const FALCON_ANGLE_OFFSET = Math.PI; // Flips left-facing sprite to match canvas angle
+const TIE_ANGLE_OFFSET = Math.PI; 
+const FALCON_ANGLE_OFFSET = Math.PI;
 
 const SHIPS_PER_TEAM = 5;
 const XWING_SIZE = 56;
@@ -41,13 +41,13 @@ const particles = [];
 
     document.addEventListener("click", startMusic, { once: true });
     document.addEventListener("keydown", startMusic, { once: true });
-// Millennium Falcon roaming freely around the screen
+
 const falcon = {
   x: canvas.width / 2,
   y: canvas.height / 2,
   angle: Math.PI,
   speed: 2.8,
-  turnSpeed: 0.025, // Smooth, wide banking turns
+  turnSpeed: 0.025, 
   targetX: Math.random() * canvas.width,
   targetY: Math.random() * canvas.height,
 
@@ -59,7 +59,7 @@ const falcon = {
 
   update() {
     const dist = Math.hypot(this.targetX - this.x, this.targetY - this.y);
-    // Pick a new random spot when getting close to the current one
+
     if (dist < 120) {
       this.pickNewTarget();
     }
