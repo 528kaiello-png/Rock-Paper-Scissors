@@ -72,7 +72,7 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   font-weight: bold;
 }
 
-/*hero*/
+/* Hero */
 .hero {
   background-color: var(--card-bg);
   padding: 40px 0 28px;
@@ -135,6 +135,7 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   box-shadow: 0 0 15px rgba(46, 103, 248, 0.3);
   padding: 12px;
 }
+
 .computerscore-box {
   background-color: var(--card-bg);
   border-radius: 12px;
@@ -659,6 +660,36 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   0%   { opacity: 1; transform: translate(20%, -50%) scaleX(0.2); }
   50%  { opacity: 1; transform: translate(-20%, -50%) scaleX(0.6); }
   100% { opacity: 0; transform: translate(-75%, -50%) scaleX(0.2); }
+}
+
+/* Laser Deflection: Player fires right, bounces off Vader's saber back to Player */
+.laser-deflect-left {
+  background: #38bdf8;
+  box-shadow: 0 0 12px #38bdf8, 0 0 24px #2e67f8;
+  animation: deflectBackLeft 0.65s ease-in-out forwards;
+}
+
+/* Laser Deflection: Vader fires left, bounces off Player's saber back to Vader */
+.laser-deflect-right {
+  background: #ff2a2a;
+  box-shadow: 0 0 12px #ff2a2a, 0 0 24px #ff0000;
+  animation: deflectBackRight 0.65s ease-in-out forwards;
+}
+
+@keyframes deflectBackLeft {
+  0%   { opacity: 1; transform: translate(-20%, -50%) scaleX(0.25); }
+  45%  { opacity: 1; transform: translate(75%, -50%) scaleX(0.5); }
+  50%  { opacity: 1; transform: translate(75%, -50%) scaleX(0.15); background: #ff2a2a; box-shadow: 0 0 14px #ff2a2a, 0 0 26px #ff0000; }
+  90%  { opacity: 1; transform: translate(-20%, -50%) scaleX(0.5); background: #ff2a2a; box-shadow: 0 0 14px #ff2a2a, 0 0 26px #ff0000; }
+  100% { opacity: 0; transform: translate(-35%, -50%) scaleX(0.1); }
+}
+
+@keyframes deflectBackRight {
+  0%   { opacity: 1; transform: translate(20%, -50%) scaleX(0.25); }
+  45%  { opacity: 1; transform: translate(-75%, -50%) scaleX(0.5); }
+  50%  { opacity: 1; transform: translate(-75%, -50%) scaleX(0.15); background: #38bdf8; box-shadow: 0 0 14px #38bdf8, 0 0 26px #2e67f8; }
+  90%  { opacity: 1; transform: translate(20%, -50%) scaleX(0.5); background: #38bdf8; box-shadow: 0 0 14px #38bdf8, 0 0 26px #2e67f8; }
+  100% { opacity: 0; transform: translate(35%, -50%) scaleX(0.1); }
 }
 
 /* Force Push: Knocks the opponent's lightsaber spinning away */

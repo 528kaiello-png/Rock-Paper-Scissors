@@ -85,50 +85,78 @@ function triggerBattleAnimation(playerChoice, computerChoice, winner) {
     } else if (playerChoice === "Lightsaber") {
         screenFlashEl.classList.add("flash-blue");
         playSound("sounds/Lightsaber.mp3");
-    } else if (computerChoice === "Lightsaber" && winner === "computer") {
+    } else if (computerChoice === "Lightsaber") {
         screenFlashEl.classList.add("flash-red");
         playSound("sounds/Lightsaber.mp3");
     }
 
-    // 2. Blaster fires laser (or BOTH clash and cancel out on a tie)
+    // 2. Blaster fires laser (Tie clash, Deflect off Lightsaber, or Direct Hit)
     if (playerChoice === "Blaster" && computerChoice === "Blaster") {
         laserBeamEl.classList.add("laser-clash");
         playSound("sounds/Blaster.mp3");
         setTimeout(() => playSound("sounds/Blaster.mp3"), 60);
     } else if (playerChoice === "Blaster") {
-        laserBeamEl.classList.add("laser-player");
-        playSound("sounds/Blaster.mp3");
-        if (winner === "player") {
+        if (computerChoice === "Lightsaber") {
+            // Player fires -> Computer's Lightsaber deflects it back!
+            laserBeamEl.classList.add("laser-deflect-left");
+            playSound("sounds/Blaster.mp3");
             setTimeout(() => {
-                computerImgEl.classList.add("hit-shake");
-                if (computerChoice === "Force") {
-                    playSound("sounds/vadernooo.mp3"); 
-                }
-            }, 200);
-        }
-    } else if (computerChoice === "Blaster") {
-        laserBeamEl.classList.add("laser-vader");
-        playSound("sounds/Blaster.mp3");
-        if (winner === "computer") {
+                playSound("sounds/Lightsaber.mp3"); // Deflection buzz
+            }, 250);
             setTimeout(() => {
                 playerImgEl.classList.add("hit-shake");
-                // Darth Vader Blaster beats Force -> Yoda death sound
-                if (playerChoice === "Force") {
-                    playSound("sounds/Yodadeathsound.mp3");
-                }
+            }, 520);
+        } else {
+            laserBeamEl.classList.add("laser-player");
+            playSound("sounds/Blaster.mp3");
+            if (winner === "player") {
+                setTimeout(() => {
+                    computerImgEl.classList.add("hit-shake");
+                    if (computerChoice === "Force") {
+                        playSound("sounds/vadernooo.mp3");
+                    }
+                }, 200);
+            }
+        }
+    } else if (computerChoice === "Blaster") {
+        if (playerChoice === "Lightsaber") {
+            // Computer fires -> Player's Lightsaber deflects it back!
+            laserBeamEl.classList.add("laser-deflect-right");
+            playSound("sounds/Blaster.mp3");
+            setTimeout(() => {
+                playSound("sounds/Lightsaber.mp3"); // Deflection buzz
             }, 250);
+            setTimeout(() => {
+                computerImgEl.classList.add("hit-shake");
+            }, 520);
+        } else {
+            laserBeamEl.classList.add("laser-vader");
+            playSound("sounds/Blaster.mp3");
+            if (winner === "computer") {
+                setTimeout(() => {
+                    playerImgEl.classList.add("hit-shake");
+                    // Darth Vader Blaster beats Force -> Yoda death sound
+                    if (playerChoice === "Force") {
+                        playSound("sounds/Yodadeathsound.mp3");
+                    }
+                }, 250);
+            }
         }
     }
 
-    // 3. Force beats Lightsaber -> knocks the lightsaber spinning out
-    if (playerChoice === "Force" && computerChoice === "Lightsaber") {
+    // 3. Force push knockouts (Single win OR Force vs. Force tie!)
+    if (playerChoice === "Force" && computerChoice === "Force") {
+        playSound("sounds/Force.mp3");
+        setTimeout(() => {
+            playerImgEl.classList.add("knocked-out-left");
+            computerImgEl.classList.add("knocked-out-right");
+        }, 150);
+    } else if (playerChoice === "Force" && computerChoice === "Lightsaber") {
         playSound("sounds/Force.mp3");
         setTimeout(() => computerImgEl.classList.add("knocked-out-right"), 150);
     } else if (computerChoice === "Force" && playerChoice === "Lightsaber") {
         playSound("sounds/Force.mp3");
         setTimeout(() => playerImgEl.classList.add("knocked-out-left"), 150);
-    } else if (playerChoice === "Force" && winner === "tie") {
-        playSound("sounds/Force.mp3");
     }
 }
 
