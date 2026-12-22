@@ -728,4 +728,119 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
 .btn-choice:active {
   transform: scale(0.95);
 }
+/* Side Audio Toggle Button */
+.audio-toggle-btn {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1600;
+  background-color: var(--card-bg);
+  color: var(--accent-color);
+  border: 2px solid var(--jedi-blue);
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+  padding: 12px 14px;
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: -4px 0 15px rgba(46, 103, 248, 0.45);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
 
+.audio-toggle-btn:hover {
+  background-color: var(--jedi-blue);
+  color: #ffffff;
+  transform: translateY(-50%) translateX(-3px);
+}
+
+/* Slide-Out Audio Control Panel */
+.audio-panel {
+  position: fixed;
+  right: -280px; /* Hidden off-screen by default */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 260px;
+  z-index: 1700;
+  background-color: rgba(11, 13, 19, 0.95);
+  border: 2px solid var(--jedi-blue);
+  border-right: none;
+  border-radius: 14px 0 0 14px;
+  padding: 18px 20px;
+  color: var(--text-color);
+  box-shadow: -6px 0 25px rgba(0, 0, 0, 0.8), 0 0 15px rgba(46, 103, 248, 0.35);
+  transition: right 0.3s ease;
+}
+
+.audio-panel.open {
+  right: 0;
+}
+
+.audio-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(46, 103, 248, 0.4);
+  padding-bottom: 8px;
+}
+
+.audio-panel-header h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  margin: 0;
+  color: var(--accent-color);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.audio-close-btn {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.audio-close-btn:hover {
+  color: var(--sith-red);
+}
+
+.audio-control {
+  margin-bottom: 16px;
+}
+
+.audio-control label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: #e0e6ed;
+}
+
+.audio-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-color);
+  cursor: pointer;
+}
+
+.btn-music-toggle {
+  width: 100%;
+  padding: 8px 12px;
+  background-color: #161b22;
+  color: var(--accent-color);
+  border: 2px solid var(--accent-color);
+  border-radius: 8px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-music-toggle:hover {
+  background-color: var(--accent-color);
+  color: var(--main-color);
+}

@@ -2,6 +2,11 @@
 const WINS_PER_MATCH = 2;     // First to 2 wins the match (Best of 3)
 const MATCHES_PER_SERIES = 3; // First to 3 matches wins the series (Best of 5)
 
+// Audio volume state
+let musicVolume = 0.35;
+let sfxVolume = 0.75;
+let isMusicPausedByUser = false;
+
 // Set your name
 let playerName = prompt("Please tell us your name young Jedi");
 
@@ -59,9 +64,22 @@ const videoEndControls = document.getElementById("videoEndControls");
 const videoEndTitle = document.getElementById("videoEndTitle");
 const videoPlayAgainBtn = document.getElementById("videoPlayAgainBtn");
 
-// Helper: safely play a sound file
+// Audio panel elements
+const themeMusic = document.getElementById("theme-music");
+const audioToggleBtn = document.getElementById("audioToggleBtn");
+const audioCloseBtn = document.getElementById("audioCloseBtn");
+const audioPanel = document.getElementById("audioPanel");
+
+const musicVolumeSlider = document.getElementById("musicVolume");
+const musicVolumeVal = document.getElementById("musicVolumeVal");
+const sfxVolumeSlider = document.getElementById("sfxVolume");
+const sfxVolumeVal = document.getElementById("sfxVolumeVal");
+const toggleMusicPlayBtn = document.getElementById("toggleMusicPlayBtn");
+
+// Helper: safely play a sound file using the SFX volume slider
 function playSound(path) {
     const audio = new Audio(path);
+    audio.volume = sfxVolume;
     audio.play().catch(err => console.log("Audio skipped:", err));
 }
 
@@ -177,6 +195,11 @@ function showPopup(title, message, type, buttonText = "Continue") {
 function playEndSeriesVideo(didPlayerWin) {
     videoEndControls.classList.remove("show");
 
+    // Pause background music so it doesn't clash with the video
+    if (themeMusic) {
+        themeMusic.pause();
+    }
+
     if (didPlayerWin) {
         endVideo.src = "Videos/YOU WIN!!.mp4";
         videoEndTitle.textContent = "SERIES CHAMPION! " + playerName + " wins the war!";
@@ -197,6 +220,11 @@ videoPlayAgainBtn.addEventListener("click", function () {
     endVideo.currentTime = 0;
     videoOverlay.classList.remove("show");
     videoEndControls.classList.remove("show");
+
+    // Resume background music if the user didn't manually pause it
+    if (themeMusic && !isMusicPausedByUser) {
+        themeMusic.play().catch(() => {});
+    }
 
     playerSeriesWins = 0;
     computerSeriesWins = 0;
@@ -332,6 +360,73 @@ function resetGame() {
     } else {
         roundResultEl.textContent = "Choose your weapon!";
     }
+}
+
+// =========================================
+// Background Music & Audio Control Panel
+// =========================================
+if (themeMusic) {
+    themeMusic.volume = musicVolume;
+
+    // Try to play immediately, and fallback to the first click or key press
+    const startBackgroundMusic = () => {
+        if (!isMusicPausedByUser && themeMusic.paused) {
+            themeMusic.play().catch(() => {});
+        }
+    };
+
+    startBackgroundMusic();
+    document.addEventListener("click", startBackgroundMusic, { once: true });
+    document.addEventListener("keydown", startBackgroundMusic, { once: true });
+}
+
+// Open / Close the side panel
+if (audioToggleBtn && audioPanel) {
+    audioToggleBtn.addEventListener("click", () => {
+        audioPanel.classList.toggle("open");
+    });
+}
+
+if (audioCloseBtn && audioPanel) {
+    audioCloseBtn.addEventListener("click", () => {
+        audioPanel.classList.remove("open");
+    });
+}
+
+// Music volume slider
+if (musicVolumeSlider && musicVolumeVal) {
+    musicVolumeSlider.addEventListener("input", (e) => {
+        musicVolume = parseFloat(e.target.value);
+        if (themeMusic) {
+            themeMusic.volume = musicVolume;
+        }
+        musicVolumeVal.textContent = Math.round(musicVolume * 100) + "%";
+    });
+}
+
+// Sound FX volume slider
+if (sfxVolumeSlider && sfxVolumeVal) {
+    sfxVolumeSlider.addEventListener("input", (e) => {
+        sfxVolume = parseFloat(e.target.value);
+        sfxVolumeVal.textContent = Math.round(sfxVolume * 100) + "%";
+    });
+}
+
+// Pause / Resume Music button
+if (toggleMusicPlayBtn) {
+    toggleMusicPlayBtn.addEventListener("click", () => {
+        if (!themeMusic) return;
+
+        if (themeMusic.paused) {
+            isMusicPausedByUser = false;
+            themeMusic.play().catch(() => {});
+            toggleMusicPlayBtn.textContent = "Pause Music";
+        } else {
+            isMusicPausedByUser = true;
+            themeMusic.pause();
+            toggleMusicPlayBtn.textContent = "Play Music";
+        }
+    });
 }
 
 

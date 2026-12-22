@@ -119,6 +119,37 @@
     </div>
   </div>
 
+<!-- Side Audio Toggle Button & Slide-Out Panel -->
+<button id="audioToggleBtn" class="audio-toggle-btn" aria-label="Toggle Audio Controls" title="Audio Settings">
+  🔊
+</button>
+
+<aside id="audioPanel" class="audio-panel" aria-label="Audio Settings">
+  <div class="audio-panel-header">
+    <h3>Audio</h3>
+    <button id="audioCloseBtn" class="audio-close-btn" aria-label="Close Audio Panel">&times;</button>
+  </div>
+
+  <div class="audio-control">
+    <label for="musicVolume">
+      <span>Music</span>
+      <span id="musicVolumeVal">35%</span>
+    </label>
+    <input type="range" id="musicVolume" min="0" max="1" step="0.01" value="0.35">
+  </div>
+
+  <div class="audio-control">
+    <label for="sfxVolume">
+      <span>Sound FX</span>
+      <span id="sfxVolumeVal">75%</span>
+    </label>
+    <input type="range" id="sfxVolume" min="0" max="1" step="0.01" value="0.75">
+  </div>
+
+  <button id="toggleMusicPlayBtn" class="btn-music-toggle">Pause Music</button>
+</aside>
+
+
 
 <!-- Video play -->
  <!-- Full-Screen End-of-Series Video Overlay -->
@@ -159,7 +190,8 @@
     </details>
   </div>
 
-<audio id="theme-music" src="sounds/TheImperialMarch .mp3" loop></audio>
+
+<audio id="theme-music" src="sounds/The Imperial March (Darth Vader's Theme).mp3" loop></audio>
 
 </footer>
 <!-- Footer -->
