@@ -3,7 +3,7 @@ const WINS_PER_MATCH = 2;     // First to 2 wins the match (Best of 3)
 const MATCHES_PER_SERIES = 3; // First to 3 matches wins the series (Best of 5)
 
 // Set your name
-let playerName = prompt("What is your name?");
+let playerName = prompt("Please tell us your name young Jedi");
 
 // Check for the secret "Lego" code (ignores capitalization and extra spaces)
 if (playerName && playerName.trim().toLowerCase() === "lego") {
@@ -11,7 +11,10 @@ if (playerName && playerName.trim().toLowerCase() === "lego") {
 } else {
     if (playerName === "" || playerName === null) {
         playerName = "Unknown Jedi";
+    } else {
+        playerName = "Master Jedi " + playerName;
     }
+
 
     document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
     document.getElementById("playerLabel").textContent = playerName;
