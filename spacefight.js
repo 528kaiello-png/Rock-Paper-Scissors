@@ -33,6 +33,14 @@ const ships = [];
 const lasers = [];
 const particles = [];
 
+    const music = document.getElementById("theme-music");
+
+    function startMusic() {
+      music.play()?.catch(() => {});
+    }
+
+    document.addEventListener("click", startMusic, { once: true });
+    document.addEventListener("keydown", startMusic, { once: true });
 // Millennium Falcon roaming freely around the screen
 const falcon = {
   x: canvas.width / 2,
