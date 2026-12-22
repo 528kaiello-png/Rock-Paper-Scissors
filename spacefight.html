@@ -28,6 +28,15 @@
       font-family: 'Pathway Gothic One', sans-serif;
       color: #fff;
     }
+#battleCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+    }
      .playbutton {
       position: fixed;
       bottom: clamp(16px, 3.5vh, 35px);
@@ -65,8 +74,9 @@
 </head>
 <body class="playscreen">
 
+<canvas id="battleCanvas"></canvas>
 <a href="index.html" class="playbutton">go back</a>
 
-  <script src="script.js"></script>
+  <script src="spacefight.js"></script>
 </body>
 </html>

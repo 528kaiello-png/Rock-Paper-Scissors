@@ -1,0 +1,210 @@
+const canvas = document.getElementById("battleCanvas");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+const xwingImg = new Image();
+xwingImg.src = "images/X-wingfighterright.png";
+
+const tieImg = new Image();
+tieImg.src = "images/Tiefighterleftfacing.png";
+
+const deathStarImg = new Image();
+deathStarImg.src = "images/Deathstarfullimage.png";
+
+const XWING_ANGLE_OFFSET = 0;
+const TIE_ANGLE_OFFSET = Math.PI; // Flips left-facing sprite to match canvas angle
+
+const SHIPS_PER_TEAM = 5;
+const XWING_SIZE = 56;
+const TIE_SIZE = 48;
+
+const ships = [];
+const lasers = [];
+const particles = [];
+
+function drawDeathStar() {
+  if (!deathStarImg.complete || deathStarImg.naturalWidth === 0) return;
+  const size = Math.min(canvas.width, canvas.height) * 0.45;
+  const x = canvas.width - size * 0.72;
+  const y = -size * 0.18;
+
+  ctx.drawImage(deathStarImg, x, y, size, size);
+}
+
+class Ship {
+  constructor(team) {
+    this.team = team;
+    this.reset();
+  }
+
+  reset() {
+    this.x = this.team === "rebel" ? -60 : canvas.width + 60;
+    this.y = Math.random() * canvas.height;
+    this.angle = this.team === "rebel" ? 0 : Math.PI;
+    this.speed = 2.2 + Math.random() * 1.2;
+    this.turnSpeed = 0.045;
+    this.hp = 3;
+    this.cooldown = Math.random() * 40;
+    this.target = null;
+  }
+
+  update() {
+    // Pick a new enemy target if current one is destroyed
+    if (!this.target || this.target.hp <= 0) {
+      const enemies = ships.filter(s => s.team !== this.team && s.hp > 0);
+      if (enemies.length > 0) {
+        this.target = enemies[Math.floor(Math.random() * enemies.length)];
+      }
+    }
+
+    if (this.target) {
+      const desiredAngle = Math.atan2(this.target.y - this.y, this.target.x - this.x);
+      let diff = desiredAngle - this.angle;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      this.angle += Math.max(-this.turnSpeed, Math.min(this.turnSpeed, diff));
+
+      const dist = Math.hypot(this.target.x - this.x, this.target.y - this.y);
+      if (this.cooldown <= 0 && Math.abs(diff) < 0.35 && dist < 500) {
+        lasers.push(new Laser(this.x, this.y, this.angle, this.team));
+        this.cooldown = 35 + Math.random() * 35;
+      }
+    }
+
+    if (this.cooldown > 0) this.cooldown--;
+
+    this.x += Math.cos(this.angle) * this.speed;
+    this.y += Math.sin(this.angle) * this.speed;
+
+    // Wrap smoothly around screen edges
+    if (this.x < -80) this.x = canvas.width + 60;
+    if (this.x > canvas.width + 80) this.x = -60;
+    if (this.y < -80) this.y = canvas.height + 60;
+    if (this.y > canvas.height + 80) this.y = -60;
+  }
+
+  draw() {
+    const img = this.team === "rebel" ? xwingImg : tieImg;
+    const offset = this.team === "rebel" ? XWING_ANGLE_OFFSET : TIE_ANGLE_OFFSET;
+    const size = this.team === "rebel" ? XWING_SIZE : TIE_SIZE;
+
+    if (!img.complete || img.naturalWidth === 0) return;
+
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.angle + offset);
+    ctx.drawImage(img, -size / 2, -size / 2, size, size);
+    ctx.restore();
+  }
+}
+
+// Laser class
+class Laser {
+  constructor(x, y, angle, team) {
+    this.x = x;
+    this.y = y;
+    this.angle = angle;
+    this.team = team;
+    this.speed = 9;
+    this.life = 80;
+  }
+
+  update() {
+    this.x += Math.cos(this.angle) * this.speed;
+    this.y += Math.sin(this.angle) * this.speed;
+    this.life--;
+  }
+
+  draw() {
+    const color = this.team === "rebel" ? "#ff3131" : "#39ff14";
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 10;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(this.x, this.y);
+    ctx.lineTo(this.x - Math.cos(this.angle) * 18, this.y - Math.sin(this.angle) * 18);
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+// Explosion effect
+function spawnExplosion(x, y) {
+  for (let i = 0; i < 16; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 1 + Math.random() * 4;
+    particles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 25 + Math.random() * 20,
+      color: Math.random() > 0.4 ? "#ff9900" : "#ff3131"
+    });
+  }
+}
+
+// Spawn ships
+for (let i = 0; i < SHIPS_PER_TEAM; i++) {
+  ships.push(new Ship("rebel"));
+  ships.push(new Ship("empire"));
+}
+
+// Main animation loop
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  drawDeathStar();
+
+  for (const ship of ships) {
+    ship.update();
+    ship.draw();
+  }
+
+  for (let i = lasers.length - 1; i >= 0; i--) {
+    const l = lasers[i];
+    l.update();
+    l.draw();
+
+    let hit = false;
+    for (const ship of ships) {
+      if (ship.team !== l.team && Math.hypot(ship.x - l.x, ship.y - l.y) < 22) {
+        ship.hp--;
+        hit = true;
+        if (ship.hp <= 0) {
+          spawnExplosion(ship.x, ship.y);
+          ship.reset();
+        }
+        break;
+      }
+    }
+
+    if (hit || l.life <= 0) lasers.splice(i, 1);
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.life--;
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = Math.max(0, p.life / 45);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    if (p.life <= 0) particles.splice(i, 1);
+  }
+
+  requestAnimationFrame(animate);
+}
+
+animate();
