@@ -17,16 +17,72 @@ tieImg.src = "images/Tiefighterleftfacing.png";
 const deathStarImg = new Image();
 deathStarImg.src = "images/Deathstarfullimage.png";
 
+const millenniumFalconImg = new Image();
+millenniumFalconImg.src = "images/Milleniumfalconleftfacing.png";
+
 const XWING_ANGLE_OFFSET = 0;
 const TIE_ANGLE_OFFSET = Math.PI; // Flips left-facing sprite to match canvas angle
+const FALCON_ANGLE_OFFSET = Math.PI; // Flips left-facing sprite to match canvas angle
 
 const SHIPS_PER_TEAM = 5;
 const XWING_SIZE = 56;
 const TIE_SIZE = 48;
+const FALCON_SIZE = 90;
 
 const ships = [];
 const lasers = [];
 const particles = [];
+
+// Millennium Falcon roaming freely around the screen
+const falcon = {
+  x: canvas.width / 2,
+  y: canvas.height / 2,
+  angle: Math.PI,
+  speed: 2.8,
+  turnSpeed: 0.025, // Smooth, wide banking turns
+  targetX: Math.random() * canvas.width,
+  targetY: Math.random() * canvas.height,
+
+  pickNewTarget() {
+    const padding = 100;
+    this.targetX = padding + Math.random() * (canvas.width - padding * 2);
+    this.targetY = padding + Math.random() * (canvas.height - padding * 2);
+  },
+
+  update() {
+    const dist = Math.hypot(this.targetX - this.x, this.targetY - this.y);
+    // Pick a new random spot when getting close to the current one
+    if (dist < 120) {
+      this.pickNewTarget();
+    }
+
+    const desiredAngle = Math.atan2(this.targetY - this.y, this.targetX - this.x);
+    let diff = desiredAngle - this.angle;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+
+    this.angle += Math.max(-this.turnSpeed, Math.min(this.turnSpeed, diff));
+
+    this.x += Math.cos(this.angle) * this.speed;
+    this.y += Math.sin(this.angle) * this.speed;
+
+    // Wrap smoothly around screen edges just like the fighters
+    if (this.x < -100) this.x = canvas.width + 80;
+    if (this.x > canvas.width + 100) this.x = -80;
+    if (this.y < -100) this.y = canvas.height + 80;
+    if (this.y > canvas.height + 100) this.y = -80;
+  },
+
+  draw() {
+    if (!millenniumFalconImg.complete || millenniumFalconImg.naturalWidth === 0) return;
+
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.angle + FALCON_ANGLE_OFFSET);
+    ctx.drawImage(millenniumFalconImg, -FALCON_SIZE / 2, -FALCON_SIZE / 2, FALCON_SIZE, FALCON_SIZE);
+    ctx.restore();
+  }
+};
 
 function drawDeathStar() {
   if (!deathStarImg.complete || deathStarImg.naturalWidth === 0) return;
@@ -136,7 +192,7 @@ class Laser {
   }
 }
 
-// Explosion effect
+
 function spawnExplosion(x, y) {
   for (let i = 0; i < 16; i++) {
     const angle = Math.random() * Math.PI * 2;
@@ -152,17 +208,21 @@ function spawnExplosion(x, y) {
   }
 }
 
-// Spawn ships
+
 for (let i = 0; i < SHIPS_PER_TEAM; i++) {
   ships.push(new Ship("rebel"));
   ships.push(new Ship("empire"));
 }
 
-// Main animation loop
+
 function animate() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   drawDeathStar();
+
+ 
+  falcon.update();
+  falcon.draw();
 
   for (const ship of ships) {
     ship.update();
