@@ -23,13 +23,24 @@ millenniumFalconImg.src = "images/Milleniumfalconleftfacing.png";
 const tantiveImg = new Image();
 tantiveImg.src = "images/TantiveIVLeft.png";
 
+const lukeImg = new Image();
+lukeImg.src = "images/LukeSkywalkersXwing.png";
+
+const vaderImg = new Image();
+vaderImg.src = "images/vadersTiefighterleftupside down.png";
+
+const LUKE_ANGLE_OFFSET = 0;
 const XWING_ANGLE_OFFSET = 0;
+const VADER_ANGLE_OFFSET = Math.PI
 const TIE_ANGLE_OFFSET = Math.PI;
 const FALCON_ANGLE_OFFSET = Math.PI;
 const TANTIVE_ANGLE_OFFSET = Math.PI;
 
+
 const SHIPS_PER_TEAM = 5;
+const LUKE_SIZE = 56;
 const XWING_SIZE = 56;
+const VADER_SIZE = 48;
 const TIE_SIZE = 48;
 const FALCON_SIZE = 90;
 const TANTIVE_SIZE = 250;
@@ -45,6 +56,111 @@ function startMusic() {
 
 document.addEventListener("click", startMusic, { once: true });
 document.addEventListener("keydown", startMusic, { once: true });
+
+const luke = {
+  x: canvas.width * 0.2,
+  y: canvas.height * 0.7,
+  angle: 0,
+  speed: 3.4,
+  turnSpeed: 0.04,
+  targetX: Math.random() * canvas.width,
+  targetY: Math.random() * canvas.height,
+
+  pickNewTarget() {
+    const padding = 100;
+    this.targetX = padding + Math.random() * (canvas.width - padding * 2);
+    this.targetY = padding + Math.random() * (canvas.height - padding * 2);
+  },
+
+  update() {
+    const dist = Math.hypot(this.targetX - this.x, this.targetY - this.y);
+    if (dist < 100) {
+      this.pickNewTarget();
+    }
+
+    const desiredAngle = Math.atan2(this.targetY - this.y, this.targetX - this.x);
+    let diff = desiredAngle - this.angle;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+
+    this.angle += Math.max(-this.turnSpeed, Math.min(this.turnSpeed, diff));
+
+    this.x += Math.cos(this.angle) * this.speed;
+    this.y += Math.sin(this.angle) * this.speed;
+
+    // Wrap around screen edges
+    if (this.x < -80) this.x = canvas.width + 60;
+    if (this.x > canvas.width + 80) this.x = -60;
+    if (this.y < -80) this.y = canvas.height + 60;
+    if (this.y > canvas.height + 80) this.y = -60;
+  },
+
+  draw() {
+    if (!lukeImg.complete || lukeImg.naturalWidth === 0) return;
+
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.angle + LUKE_ANGLE_OFFSET);
+    ctx.drawImage(lukeImg, -LUKE_SIZE / 2, -LUKE_SIZE / 2, LUKE_SIZE, LUKE_SIZE);
+    ctx.restore();
+  }
+};
+
+const vader = {
+  x: canvas.width * 0.1,
+  y: canvas.height * 0.7,
+  angle: 0,
+  speed: 3.1,      // Slightly slower than Luke so he stays right on his tail
+  turnSpeed: 0.05,
+  cooldown: 60,
+
+  update() {
+    // Handle screen-wrapping distance so Vader doesn't awkwardly turn around
+    // when Luke wraps across the edge of the screen
+    let dx = luke.x - this.x;
+    let dy = luke.y - this.y;
+
+    if (dx > canvas.width / 2) dx -= canvas.width;
+    if (dx < -canvas.width / 2) dx += canvas.width;
+    if (dy > canvas.height / 2) dy -= canvas.height;
+    if (dy < -canvas.height / 2) dy += canvas.height;
+
+    const desiredAngle = Math.atan2(dy, dx);
+    let diff = desiredAngle - this.angle;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+
+    this.angle += Math.max(-this.turnSpeed, Math.min(this.turnSpeed, diff));
+
+    this.x += Math.cos(this.angle) * this.speed;
+    this.y += Math.sin(this.angle) * this.speed;
+
+    // Wrap around screen edges
+    if (this.x < -80) this.x = canvas.width + 60;
+    if (this.x > canvas.width + 80) this.x = -60;
+    if (this.y < -80) this.y = canvas.height + 60;
+    if (this.y > canvas.height + 80) this.y = -60;
+
+    // Fire green lasers at Luke when lined up behind him
+    const dist = Math.hypot(dx, dy);
+    if (this.cooldown > 0) {
+      this.cooldown--;
+    } else if (Math.abs(diff) < 0.25 && dist < 450 && dist > 60) {
+      lasers.push(new Laser(this.x, this.y, this.angle, "empire"));
+      this.cooldown = 45 + Math.random() * 45;
+    }
+  },
+
+  draw() {
+    if (!vaderImg.complete || vaderImg.naturalWidth === 0) return;
+
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.angle + VADER_ANGLE_OFFSET);
+    ctx.drawImage(vaderImg, -VADER_SIZE / 2, -VADER_SIZE / 2, VADER_SIZE, VADER_SIZE);
+    ctx.restore();
+  }
+};
 
 const falcon = {
   x: canvas.width / 2,
@@ -294,6 +410,12 @@ function animate() {
 
   falcon.update();
   falcon.draw();
+
+  luke.update();
+  luke.draw();
+
+  vader.update();
+  vader.draw();
 
   for (const ship of ships) {
     ship.update();
