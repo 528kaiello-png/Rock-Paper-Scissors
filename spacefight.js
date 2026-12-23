@@ -20,36 +20,41 @@ deathStarImg.src = "images/Deathstarfullimage.png";
 const millenniumFalconImg = new Image();
 millenniumFalconImg.src = "images/Milleniumfalconleftfacing.png";
 
+const tantiveImg = new Image();
+tantiveImg.src = "images/TantiveIVLeft.png";
+
 const XWING_ANGLE_OFFSET = 0;
-const TIE_ANGLE_OFFSET = Math.PI; 
+const TIE_ANGLE_OFFSET = Math.PI;
 const FALCON_ANGLE_OFFSET = Math.PI;
+const TANTIVE_ANGLE_OFFSET = Math.PI;
 
 const SHIPS_PER_TEAM = 5;
 const XWING_SIZE = 56;
 const TIE_SIZE = 48;
 const FALCON_SIZE = 90;
-
+const TANTIVE_SIZE = 250;
 const ships = [];
 const lasers = [];
 const particles = [];
 
-    const music = document.getElementById("theme-music");
+const music = document.getElementById("theme-music");
 
-    function startMusic() {
-      music.play()?.catch(() => {});
-    }
+function startMusic() {
+  music?.play()?.catch(() => {});
+}
 
-    document.addEventListener("click", startMusic, { once: true });
-    document.addEventListener("keydown", startMusic, { once: true });
+document.addEventListener("click", startMusic, { once: true });
+document.addEventListener("keydown", startMusic, { once: true });
 
 const falcon = {
   x: canvas.width / 2,
   y: canvas.height / 2,
   angle: Math.PI,
   speed: 2.8,
-  turnSpeed: 0.025, 
+  turnSpeed: 0.025,
   targetX: Math.random() * canvas.width,
   targetY: Math.random() * canvas.height,
+  cooldown: 120,
 
   pickNewTarget() {
     const padding = 100;
@@ -74,11 +79,24 @@ const falcon = {
     this.x += Math.cos(this.angle) * this.speed;
     this.y += Math.sin(this.angle) * this.speed;
 
-    // Wrap smoothly around screen edges just like the fighters
+    // Wrap smoothly around screen edges
     if (this.x < -100) this.x = canvas.width + 80;
     if (this.x > canvas.width + 100) this.x = -80;
     if (this.y < -100) this.y = canvas.height + 80;
     if (this.y > canvas.height + 100) this.y = -80;
+
+    // Occasionally shoot red laser at a nearby TIE fighter
+    if (this.cooldown > 0) {
+      this.cooldown--;
+    } else {
+      const enemies = ships.filter(s => s.team === "empire" && s.hp > 0);
+      const target = enemies.find(e => Math.hypot(e.x - this.x, e.y - this.y) < 420);
+      if (target) {
+        const fireAngle = Math.atan2(target.y - this.y, target.x - this.x);
+        lasers.push(new Laser(this.x, this.y, fireAngle, "rebel"));
+        this.cooldown = 140 + Math.random() * 140;
+      }
+    }
   },
 
   draw() {
@@ -88,6 +106,52 @@ const falcon = {
     ctx.translate(this.x, this.y);
     ctx.rotate(this.angle + FALCON_ANGLE_OFFSET);
     ctx.drawImage(millenniumFalconImg, -FALCON_SIZE / 2, -FALCON_SIZE / 2, FALCON_SIZE, FALCON_SIZE);
+    ctx.restore();
+  }
+};
+
+const tantive = {
+  x: -TANTIVE_SIZE,
+  y: canvas.height * 0.3,
+  angle: 0, // Travels left-to-right slowly; change to Math.PI for right-to-left
+  speed: 0.9,
+  cooldown: 160,
+
+  update() {
+    this.x += Math.cos(this.angle) * this.speed;
+    this.y += Math.sin(this.angle) * this.speed;
+
+    // Wrap around the screen when it flies off the edge
+    if (this.x > canvas.width + TANTIVE_SIZE) {
+      this.x = -TANTIVE_SIZE;
+      this.y = 100 + Math.random() * (canvas.height - 200);
+    }
+
+    // Occasionally fire a red defensive laser at a TIE fighter
+    if (this.cooldown > 0) {
+      this.cooldown--;
+    } else {
+      const enemies = ships.filter(s => s.team === "empire" && s.hp > 0);
+      const target = enemies.find(e => Math.hypot(e.x - this.x, e.y - this.y) < 520);
+      if (target) {
+        const fireAngle = Math.atan2(target.y - this.y, target.x - this.x);
+        lasers.push(new Laser(this.x, this.y, fireAngle, "rebel"));
+        this.cooldown = 180 + Math.random() * 180;
+      }
+    }
+  },
+
+draw() {
+    if (!tantiveImg.complete || tantiveImg.naturalWidth === 0) return;
+
+    const width = TANTIVE_SIZE;
+    const aspectRatio = tantiveImg.naturalHeight / tantiveImg.naturalWidth;
+    const height = width * aspectRatio;
+
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.angle + TANTIVE_ANGLE_OFFSET);
+    ctx.drawImage(tantiveImg, -width / 2, -height / 2, width, height);
     ctx.restore();
   }
 };
@@ -200,7 +264,6 @@ class Laser {
   }
 }
 
-
 function spawnExplosion(x, y) {
   for (let i = 0; i < 16; i++) {
     const angle = Math.random() * Math.PI * 2;
@@ -216,19 +279,19 @@ function spawnExplosion(x, y) {
   }
 }
 
-
 for (let i = 0; i < SHIPS_PER_TEAM; i++) {
   ships.push(new Ship("rebel"));
   ships.push(new Ship("empire"));
 }
-
 
 function animate() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   drawDeathStar();
 
- 
+  tantive.update();
+  tantive.draw();
+
   falcon.update();
   falcon.draw();
 
