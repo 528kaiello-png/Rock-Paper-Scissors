@@ -729,28 +729,31 @@ h1, h2, .navbar-brand, .score-number, .vs, .btn-choice {
   transform: scale(0.95);
 }
 /* Side Audio Toggle Button */
+/* Bottom-Right Square Audio Toggle Button */
 .audio-toggle-btn {
   position: fixed;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  right: 20px;
+  bottom: 20px;
+  width: 52px;
+  height: 52px;
   z-index: 1600;
   background-color: var(--card-bg);
   color: var(--accent-color);
   border: 2px solid var(--jedi-blue);
-  border-right: none;
-  border-radius: 12px 0 0 12px;
-  padding: 12px 14px;
-  font-size: 1.25rem;
+  border-radius: 10px;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  box-shadow: -4px 0 15px rgba(46, 103, 248, 0.45);
+  box-shadow: 0 4px 15px rgba(46, 103, 248, 0.45);
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .audio-toggle-btn:hover {
   background-color: var(--jedi-blue);
   color: #ffffff;
-  transform: translateY(-50%) translateX(-3px);
+  transform: scale(1.08);
 }
 
 /* Slide-Out Audio Control Panel */
